@@ -79,8 +79,8 @@ input[type="radio"]
 
 
 #tabCard:checked ~ .tabs label[for="tabCard"],
-#tabScience:checked ~ .tabs label[for="tabScience"],
 #tabCV:checked ~ .tabs label[for="tabCV"],
+#tabScience:checked ~ .tabs label[for="tabScience"],
 #tabMedia:checked ~ .tabs label[for="tabMedia"]
 {
 	background: rgb(240, 120, 100);
@@ -103,8 +103,8 @@ input[type="radio"]
 
 
 #tabCard:checked ~ .tabs .tab[for="tabCard"],
-#tabScience:checked ~ .tabs .tab[for="tabScience"],
 #tabCV:checked ~ .tabs .tab[for="tabCV"],
+#tabScience:checked ~ .tabs .tab[for="tabScience"],
 #tabMedia:checked ~ .tabs .tab[for="tabMedia"]
 {
 	display: block;
