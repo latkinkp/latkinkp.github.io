@@ -102,6 +102,7 @@ input[type="radio"]
 }
 
 
+.sheet,
 #tabCard:checked ~ .tabs .tab[for="tabCard"],
 #tabCV:checked ~ .tabs .tab[for="tabCV"],
 #tabScience:checked ~ .tabs .tab[for="tabScience"],
@@ -281,4 +282,15 @@ li
 ol, ul
 {
 	padding-left: 25px
+}
+
+
+input
+{
+	font-family: PT Sans;
+	padding: 4px;
+	font-size: 18px;
+	width: 175px;
+	margin: 5px 0px;
+	border-radius: 10px;
 }

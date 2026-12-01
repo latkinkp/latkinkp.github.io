@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Визитка: Латкин К. П.</title>
+		<link href="https://fonts.googleapis.com/css2?family=PT+Sans" rel="stylesheet">
+		<link rel="shortcut icon" href="./images/favicon.ico">
+		<link rel="stylesheet" href="./style.css">
+		<meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+	</head>
+	
+	<body>
+		<!-- Элементы ввода -->
+		<div class="sheet">
+		   <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="ruble"></input> ₽</p>
+         <p align="center" class="ghostxt">↑↓</p>
+         <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="tenge"></input> ₸</p>
+         <br>
+         <hr width="140px">
+		   <p align="center">API: <a href="https://kurs24.kz">kurs24.kz</a></p>
+		</div>
+
+		<!-- Футер -->
+		<footer>
+			<p>2025-<span id="year"></span> <a target="_blank" href="https://github.com/latkinkp/"><img src="./images/logo.png" width="40" height="40" style="vertical-align: middle;" class="signature"></img></a> K.&nbspP.&nbspLatkin</p>
+		</footer>
+		
+		<!-- Скрипт -->
+		<script src="./tenge.js" defer></script>
+	</body>
+</html>
