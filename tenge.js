@@ -10,33 +10,42 @@ async function getRate()
    return data.rate;
 }
 let RUBtoKZT = 0;
-getRate().then(rate => {RUBtoKZT = rate;}).catch(console.error);
+getRate().then(rate => 
+{
+   RUBtoKZT = rate;
+   document.getElementById('ttor').textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2));
+   document.getElementById('rtot').textContent = "1₽ = " + String((RUBtoKZT).toFixed(2));
+}).catch(console.error);
 
 
 // Изменение значения поля рублей ***************************************
 const rubleInput = document.querySelector("#ruble");
-rubleInput.value = "0";
+rubleInput.value = "";
 rubleInput.addEventListener("input", () => 
 {
    rubleInput.value = rubleInput.value.replace(/\D/g, "");
-   if(RUBtoKZT )
+   if(RUBtoKZT)
    {
-      tengeInput.value = String(Math.round(Number(rubleInput.value) * RUBtoKZT));
+      tengeInput.value = String((Number(rubleInput.value) * RUBtoKZT).toFixed(2));
    }
 });
 
 
 // Изменение значения поля тенге ***************************************
 const tengeInput = document.querySelector("#tenge");
-tengeInput.value = "0";
+tengeInput.value = "";
 tengeInput.addEventListener("input", () => 
 {
    tengeInput.value = tengeInput.value.replace(/\D/g, "");
    if(RUBtoKZT)
    {
-      rubleInput.value = String(Math.round(Number(tengeInput.value) / RUBtoKZT));
+      rubleInput.value = String((Number(tengeInput.value) / RUBtoKZT).toFixed(2));
    }
 });
+
+
+// Получить настоящую дату ***************************************
+document.getElementById('date').textContent = String(new Date().getDate()).padStart(2, '0') + "." + String(new Date().getMonth() + 1).padStart(2, '0') + "." + new Date().getFullYear();
 
 
 // Получить настоящий год (футер) ***************************************
