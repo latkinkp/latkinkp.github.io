@@ -13,8 +13,8 @@ let RUBtoKZT = 0;
 getRate().then(rate => 
 {
    RUBtoKZT = rate;
-   document.getElementById('ttor').textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2));
-   document.getElementById('rtot').textContent = "1₽ = " + String((RUBtoKZT).toFixed(2));
+   document.getElementById('ttor').textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2)) + "₽";
+   document.getElementById('rtot').textContent = "1₽ = " + String((RUBtoKZT).toFixed(2)) + "₸";
 }).catch(console.error);
 
 
