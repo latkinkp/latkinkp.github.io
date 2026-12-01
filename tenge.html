@@ -10,13 +10,29 @@
 	
 	<body>
 		<!-- Элементы ввода -->
-		<div class="sheet">
-		   <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="ruble"></input> ₽</p>
-         <p align="center" class="ghostxt"><span id="ttor"></span> ↑↓ <span id="rtot"></span></p>
-         <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="tenge"></input> ₸</p>
-         <p align="center" class="ghostxt"><span id="date"></span></p>
-         <hr width="140px">
-		   <p align="center">API: <a href="https://kurs24.kz">kurs24.kz</a></p>
+		<input type="radio" id="fontLarge" name="fontTabs" checked>
+		<input type="radio" id="fontSmall" name="fontTabs">
+		
+		<!-- Переключатель кегля -->
+		<div class="tabs" style="text-align: right; color: white; opacity: 0.50;">			
+			<div class="switcher" style="background: transparent;">
+				<label for="fontLarge" style="font-size: 18px;">Aa</label>
+				<label for="fontSmall" style="font-size: 14px;">Aa</label>
+			</div>
+		</div>
+		
+		<!-- Основное содержимое страницы -->
+		<div class="tabs">
+			<div class="text">
+		      <div class="sheet">
+               <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="ruble"></input> ₽</p>
+               <p align="center" class="ghostxt"><span id="ttor"></span> ↑↓ <span id="rtot"></span></p>
+               <p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="tenge"></input> ₸</p>
+               <p align="center" class="ghostxt"><span id="date"></span></p>
+               <hr width="140px">
+		         <p align="center">API: <a href="https://kurs24.kz">kurs24.kz</a></p>
+		      </div>
+		   </div>
 		</div>
 
 		<!-- Футер -->

@@ -38,6 +38,63 @@ footer
 }
 
 
+.signature
+{
+	animation: rotation 600s linear infinite;
+}
+
+
+@keyframes rotation
+{
+	0%
+	{
+	transform: rotate(0deg);
+	}
+	50%
+	{
+		transform: rotate(180deg);
+	}
+	100%
+	{
+		transform: rotate(360deg);
+	}
+}
+
+
+a
+{
+	color: rgb(0, 0, 0);
+}
+
+
+p
+{
+	margin: 0px;
+}
+
+
+li
+{
+	margin-bottom: 25px;
+}
+
+
+ol, ul
+{
+	padding-left: 25px
+}
+
+
+input
+{
+	font-family: PT Sans;
+	padding: 4px;
+	width: 175px;
+	margin: 5px 0px;
+	border-radius: 10px;
+}
+
+
 /* Вкладки ***************************************/
 
 
@@ -134,7 +191,6 @@ input[type="radio"]
 
 
 #fontLarge:checked ~ .tabs .text
-
 {
 	font-size: 18px;
 }
@@ -157,6 +213,18 @@ input[type="radio"]
 {
 	width: 15px;
 	height: 15px;
+}
+
+
+#fontLarge:checked ~ .tabs .text input
+{
+	font-size: 18px;
+}
+
+
+#fontSmall:checked ~ .tabs .text input
+{
+	font-size: 15px;
 }
 
 
@@ -229,68 +297,4 @@ input[type="radio"]
 .icon
 {
 	vertical-align: center;
-}
-
-
-/* Подпись ***************************************/
-
-
-.signature
-{
-	animation: rotation 600s linear infinite;
-}
-
-
-@keyframes rotation
-{
-	0%
-	{
-	transform: rotate(0deg);
-	}
-	50%
-	{
-		transform: rotate(180deg);
-	}
-	100%
-	{
-		transform: rotate(360deg);
-	}
-}
-
-
-/* Форматирование базовых элементов ***************************************/
-
-
-a
-{
-	color: rgb(0, 0, 0);
-}
-
-
-p
-{
-	margin: 0px;
-}
-
-
-li
-{
-	margin-bottom: 25px;
-}
-
-
-ol, ul
-{
-	padding-left: 25px
-}
-
-
-input
-{
-	font-family: PT Sans;
-	padding: 4px;
-	font-size: 18px;
-	width: 175px;
-	margin: 5px 0px;
-	border-radius: 10px;
 }
