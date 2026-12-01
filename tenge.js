@@ -1,18 +1,18 @@
 // Запрос курса тенге ***************************************
 async function getRate()
 {
-   const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=1" );
+   const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=100" );
    if (!response.ok)
    {
       throw new Error("Ошибка запроса.");
    }
    const data = await response.json();
-   return data.rate;
+   return data.result;
 }
 let RUBtoKZT = 0;
-getRate().then(rate => 
+getRate().then(result => 
 {
-   RUBtoKZT = rate;
+   RUBtoKZT = result / 100;
    document.getElementById('ttor').textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2)) + "₽";
    document.getElementById('rtot').textContent = String((RUBtoKZT).toFixed(2)) + "₸ = 1₽";
 }).catch(console.error);
