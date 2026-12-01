@@ -28,6 +28,7 @@ rubleInput.addEventListener("input", () =>
    {
       tengeInput.value = String((Number(rubleInput.value) * RUBtoKZT).toFixed(2));
    }
+   rubleInput.value = rubleInput.value.replace(/^0+/, "");
 });
 
 
@@ -41,6 +42,7 @@ tengeInput.addEventListener("input", () =>
    {
       rubleInput.value = String((Number(tengeInput.value) / RUBtoKZT).toFixed(2));
    }
+   tengeInput.value = tengeInput.value.replace(/^0+/, "");
 });
 
 
