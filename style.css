@@ -156,7 +156,7 @@ input[type="radio"]
 #ru:checked ~ .tabs label[for="ru"],
 #en:checked ~ .tabs label[for="en"]
 {
- font-weight: bold;
+ font-weight: 900;
 }
 
 
