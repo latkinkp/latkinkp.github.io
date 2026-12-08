@@ -148,7 +148,7 @@ input[type="radio"]
 #tabMedia:checked ~ .tabs label[for="tabMedia"]
 {
 	background: rgb(240, 120, 100);
-	text-decoration: bold;
+	font-weight: bold;
 }
 
 
