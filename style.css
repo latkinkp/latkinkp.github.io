@@ -34,7 +34,6 @@ footer
 {
 	text-align: center;
 	color: white;
-	font-weight: lighter;
 	opacity: 0.50;
 }
 
@@ -157,7 +156,7 @@ input[type="radio"]
 #ru:checked ~ .tabs label[for="ru"],
 #en:checked ~ .tabs label[for="en"]
 {
- font-weight: 1100;
+ font-weight: bold;
 }
 
 
