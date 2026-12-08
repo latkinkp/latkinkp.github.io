@@ -3,7 +3,7 @@
 
 html, body 
 {
-	font-family: PT Sans;
+	font-family: "Atkinson Hyperlegible Next", sans-serif;
 	box-sizing: border-box;
 	scroll-behavior: smooth;
 }
@@ -35,6 +35,7 @@ footer
 	text-align: center;
 	color: white;
 	opacity: 0.50;
+	font-weight: 200;
 }
 
 
@@ -156,7 +157,7 @@ input[type="radio"]
 #ru:checked ~ .tabs label[for="ru"],
 #en:checked ~ .tabs label[for="en"]
 {
- font-weight: bold;
+ font-weight: 800;
 }
 
 
