@@ -106,7 +106,3 @@ document.getElementById('experienceTeachingEn').textContent = getDeltaDateEn('20
 document.getElementById('experienceTeachingRu').textContent = getDeltaDateRu('2015-09-01T00:00:00');
 document.getElementById('experiencePstuEn').textContent = getDeltaDateEn('2025-09-01T00:00:00');
 document.getElementById('experiencePstuRu').textContent = getDeltaDateRu('2025-09-01T00:00:00');
-
-
-// Получить настоящий год (футер) ***************************************
-document.getElementById('year').textContent = new Date().getFullYear();

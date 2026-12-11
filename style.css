@@ -186,8 +186,20 @@ input[type="radio"]
 	text-align: left;
 	max-width: 500px;
 	padding: 25px;
-	background-color: rgb(255, 255, 255);
 	border-radius: 20px;
+	background-color: rgb(255, 255, 255);
+	background-image:
+		url("./images/iconScrew.png"),
+		url("./images/iconScrew.png"),
+		url("./images/iconScrew.png"),
+		url("./images/iconScrew.png");
+	background-position: 
+		left 11px top 11px , 
+		right 11px top 11px, 
+		left 11px bottom 11px, 
+		right 11px bottom 11px;
+	background-size: 18px 18px;
+	background-repeat: no-repeat;
 }
 
 
