@@ -185,14 +185,14 @@ input[type="radio"]
 	margin: 15px auto;
 	text-align: left;
 	max-width: 500px;
-	padding: 25px;
+	padding: 35px 25px;
 	border-radius: 20px;
 	background-color: rgb(255, 255, 255);
 	background-image:
-		url("./images/iconScrew.png"),
-		url("./images/iconScrew.png"),
-		url("./images/iconScrew.png"),
-		url("./images/iconScrew.png");
+		url("./images/iconScrew0.png"),
+		url("./images/iconScrew1.png"),
+		url("./images/iconScrew2.png"),
+		url("./images/iconScrew3.png");
 	background-position: 
 		left 11px top 11px , 
 		right 11px top 11px, 
