@@ -1,12 +1,15 @@
-// Запрос курсов доллара и рубля ***************************************
+// Ожидаемая зарплата и функция форматирования ***************************************
 const salaryMin = 450000;
 const salaryMax = 600000;
-document.getElementById('salaryTenge').textContent = "₸ " + salaryMin + " - " + salaryMax;
 function roundSalary(_salary)
 {
 	let exp = Math.floor(Math.log10(_salary));
-	return Math.round(_salary / Math.pow(10 , exp-1)) * Math.pow(10 , exp-1);
+	return String(Math.round(_salary / Math.pow(10 , exp-1)) * Math.pow(10 , exp-1)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
+
+
+// Вывод ожидаемой зарплаты ***************************************
+document.getElementById('salaryTenge').textContent = "₸ " + roundSalary(salaryMin) + " - " + roundSalary(salaryMax);
 async function getRubleRate()
 {
 	const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=100" );
