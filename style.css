@@ -49,6 +49,7 @@ footer a
 .signature
 {
 	animation: rotation 600s linear infinite;
+	vertical-align: text-bottom;
 }
 
 
