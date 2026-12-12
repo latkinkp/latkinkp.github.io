@@ -1,3 +1,52 @@
+// Запрос курсов доллара и рубля ***************************************
+const salaryMin = 450000;
+const salaryMax = 600000;
+document.getElementById('salaryTenge').textContent = "₸ " + salaryMin + " - " + salaryMax;
+function roundSalary(_salary)
+{
+	let exp = Math.floor(Math.log10(_salary));
+	return Math.round(_salary / Math.pow(10 , exp-1)) * Math.pow(10 , exp-1);
+}
+async function getRubleRate()
+{
+	const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=100" );
+	if (!response.ok)
+	{
+		throw new Error("Ошибка запроса.");
+	}
+	const data = await response.json();
+	return data.result;
+}
+let RUBtoKZT = 0;
+getRubleRate().then(result => 
+{
+	RUBtoKZT = result / 100;
+	if ( RUBtoKZT )
+	{
+		document.getElementById('salaryRuble').textContent = "₽ " + roundSalary(salaryMin / RUBtoKZT) + " - " + roundSalary(salaryMax / RUBtoKZT);
+	}
+}).catch(console.error);
+async function getDollarRate()
+{
+	const response = await fetch("https://kurs24.kz/api/convert?from=USD&to=KZT&amount=100" );
+	if (!response.ok)
+	{
+		throw new Error("Ошибка запроса.");
+	}
+	const data = await response.json();
+	return data.result;
+}
+let DOLtoKZT = 0;
+getDollarRate().then(result => 
+{
+	DOLtoKZT = result / 100;
+	if ( DOLtoKZT )
+	{
+		document.getElementById('salaryDollar').textContent = "$ " + roundSalary(salaryMin / DOLtoKZT) + " - " + roundSalary(salaryMax / DOLtoKZT);
+	}
+}).catch(console.error);
+
+
 // Вывод строки по разности дат на английском ***************************************
 function getDeltaDateEn(dateString)
 {
