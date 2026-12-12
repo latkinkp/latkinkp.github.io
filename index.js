@@ -9,7 +9,7 @@ function roundSalary(_salary)
 
 
 // Вывод ожидаемой зарплаты ***************************************
-document.getElementById('salaryTenge').textContent = "₸ " + roundSalary(salaryMin) + " - " + roundSalary(salaryMax);
+document.getElementById('salaryTenge').textContent = roundSalary(salaryMin) + " - " + roundSalary(salaryMax);
 async function getRubleRate()
 {
 	const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=100" );
@@ -26,7 +26,7 @@ getRubleRate().then(result =>
 	RUBtoKZT = result / 100;
 	if ( RUBtoKZT )
 	{
-		document.getElementById('salaryRuble').textContent = "₽ " + roundSalary(salaryMin / RUBtoKZT) + " - " + roundSalary(salaryMax / RUBtoKZT);
+		document.getElementById('salaryRuble').textContent = roundSalary(salaryMin / RUBtoKZT) + " - " + roundSalary(salaryMax / RUBtoKZT);
 	}
 }).catch(console.error);
 async function getDollarRate()
@@ -45,7 +45,7 @@ getDollarRate().then(result =>
 	DOLtoKZT = result / 100;
 	if ( DOLtoKZT )
 	{
-		document.getElementById('salaryDollar').textContent = "$ " + roundSalary(salaryMin / DOLtoKZT) + " - " + roundSalary(salaryMax / DOLtoKZT);
+		document.getElementById('salaryDollar').textContent = roundSalary(salaryMin / DOLtoKZT) + " - " + roundSalary(salaryMax / DOLtoKZT);
 	}
 }).catch(console.error);
 
