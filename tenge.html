@@ -12,12 +12,17 @@
 		<!-- Элементы ввода -->
 		<input type="radio" id="fontLarge" name="fontTabs" checked>
 		<input type="radio" id="fontSmall" name="fontTabs">
+		<input type="radio" id="ru" name="languageTabs" checked>
+		<input type="radio" id="en" name="languageTabs">
 		
-		<!-- Переключатель кегля -->
-		<div class="tabs" style="text-align: right; color: white; opacity: 0.50; font-weight: 300;">
+		<!-- Переключатель языков и кегля-->
+		<div class="tabs" style="text-align: right; color: white; opacity: 0.50; font-weight: 300;">			
 			<div class="switcher" style="background: transparent;">
 				<label for="fontLarge" style="font-size: 18px;">Aa</label>
 				<label for="fontSmall" style="font-size: 14px;">Aa</label>
+				<span>&emsp;&emsp;</span>
+				<label for="ru">Ru</label>
+				<label for="en">En</label>
 			</div>
 		</div>
 		
@@ -27,8 +32,8 @@
 				<div class="sheet">
 					<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="ruble"></input> ₽</p>
 					<p align="center" class="ghostxt"><span id="ttor"></span> ↑↓ <span id="rtot"></span></p>
-               				<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="tenge"></input> ₸</p>
-              				<p align="center" class="ghostxt"><span id="date"></span></p>
+               		<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="tenge"></input> ₸</p>
+              		<p align="center" class="ghostxt"><span id="date"></span></p>
 				</div>
 			</div>
 		</div>

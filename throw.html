@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Body Throw Model</title>
+		<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+		<link rel="shortcut icon" href="./images/favicon.ico">
+		<link rel="stylesheet" href="./style.css">
+		<meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+	</head>
+	
+	<body>
+		<!-- Элементы ввода -->
+		<input type="radio" id="fontLarge" name="fontTabs" checked>
+		<input type="radio" id="fontSmall" name="fontTabs">
+		<input type="radio" id="ru" name="languageTabs" checked>
+		<input type="radio" id="en" name="languageTabs">
+		<input type="radio" id="tabCard" name="mainTabs" checked>
+		<input type="radio" id="tabCV" name="mainTabs">
+		<input type="radio" id="tabScience" name="mainTabs">
+		<input type="radio" id="tabMedia" name="mainTabs">
+		
+		<!-- Переключатель языков и кегля-->
+		<div class="tabs" style="text-align: right; color: white; opacity: 0.50; font-weight: 300;">			
+			<div class="switcher" style="background: transparent;">
+				<label for="fontLarge" style="font-size: 18px;">Aa</label>
+				<label for="fontSmall" style="font-size: 14px;">Aa</label>
+				<span>&emsp;&emsp;</span>
+				<label for="ru">Ru</label>
+				<label for="en">En</label>
+			</div>
+		</div>
+		
+		<!-- Основное содержимое страницы -->
+		<div class="tabs">
+			<div class="text">
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Body Throw Model</span><span class="rutxt">Модель броска тела</span></h1>
+				</div>
+				<div class="sheet">
+					<p align="center"><span class="entxt">Throw velocity [m/s]</span><span class="rutxt">Скорость броска [м/с]</span></p>
+					<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="velocity"></input></p>
+					<p align="center"><span class="entxt">Throw angle [°]</span><span class="rutxt">Угол броска [°]</span></p>
+               		<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="angle"></input></p>
+				</div>
+				<div class="sheet" style="height: 400px;">
+					<div id="scene">
+						<canvas id="canvas"></canvas>
+					</div>
+				</div>
+				<div class="sheet">
+					<p align="center">L, m</p>
+					<p align="center">H, m</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Футер -->
+		<footer>
+			<p><a href="https://latkinkp.github.io">2025-<span id="year"></span> <img src="./images/logo.png" width="40" height="40" class="signature"></img> K.&nbspP.&nbspLatkin</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/tenge">rub-kzt converter</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/licenses">licenses</a></p>
+		</footer>
+
+		<!-- Кнопка ВВЕРХ -->
+		<a href="#top" class="homeButton"><img src="./images/buttonHome.png" width="45px" height=45px"></img></a>
+		
+		<!-- Скрипт -->
+		<script src="./throw.js" defer></script>
+		<script src="./year.js" defer></script>
+	</body>
+</html>
