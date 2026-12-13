@@ -17,6 +17,7 @@ velocityInput.addEventListener("input", () =>
 	velocityInput.value = tmp;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 });
 velocityInput.value = String(velocity);
 
@@ -34,6 +35,7 @@ angleInput.addEventListener("input", () =>
 	angleInput.value = tmp;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 });
 angleInput.value = String(angle);
 
@@ -51,6 +53,7 @@ cliffInput.addEventListener("input", () =>
 	cliffInput.value = tmp;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 });
 cliffInput.value = String(cliff);
 
@@ -102,11 +105,13 @@ let ball =
 //Дальность полета и максимальная высота ***************************************
 document.getElementById("maxH").textContent = "0.00";
 document.getElementById("maxL").textContent = "0.00";
+document.getElementById("maxT").textContent = "0.00";
 
 
 // Смена экрана ***************************************
 const DELTAT = 0.020;
 const G = 9.81;
+let time = 0;
 let lastFrame = 0;
 function frame(_time)
 {
@@ -114,6 +119,7 @@ function frame(_time)
 
 	if(_time - lastFrame < DELTAT*1000) return;
 	lastFrame = _time;
+	time += DELTAT;
 	ball.x += ball.vx * DELTAT;
 	ball.vy -= G * DELTAT;
 	ball.y += ball.vy * DELTAT;
@@ -124,8 +130,9 @@ function frame(_time)
 
 	if(Math.round(ball.y * METER) < 0)
 	{
-		maxH = 0;
 		document.getElementById("maxL").textContent = ball.x.toFixed(2);
+		document.getElementById("maxT").textContent = time.toFixed(2);
+		time = 0;
 		ball.x = 0;
 		ball.y = cliff;
 		ball.vx = velocity * Math.cos(angle * Math.PI / 180);
