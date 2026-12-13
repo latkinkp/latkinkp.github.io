@@ -13,8 +13,8 @@ let RUBtoKZT = 0;
 getRate().then(result => 
 {
 	RUBtoKZT = result / 100;
-	document.getElementById('ttor').textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2)) + "₽";
-	document.getElementById('rtot').textContent = String((RUBtoKZT).toFixed(2)) + "₸ = 1₽";
+	document.getElementById("ttor").textContent = "1₸ = " + String((1/RUBtoKZT).toFixed(2)) + "₽";
+	document.getElementById("rtot").textContent = String((RUBtoKZT).toFixed(2)) + "₸ = 1₽";
 }).catch(console.error);
 
 
@@ -47,4 +47,4 @@ tengeInput.addEventListener("input", () =>
 
 
 // Получить настоящую дату ***************************************
-document.getElementById('date').textContent = String(new Date().getDate()).padStart(2, '0') + "." + String(new Date().getMonth() + 1).padStart(2, '0') + "." + new Date().getFullYear();
+document.getElementById("date").textContent = String(new Date().getDate()).padStart(2, "0") + "." + String(new Date().getMonth() + 1).padStart(2, "0") + "." + new Date().getFullYear();
