@@ -136,7 +136,7 @@ input[type="radio"]
 .tabs
 {
 	display: block;
-	max-width: 500px;
+	max-width: 600px;
 	margin: 40px auto;
 	text-align: center;
 }
@@ -186,7 +186,6 @@ input[type="radio"]
 	display: block;
 	margin: 15px auto;
 	text-align: left;
-	max-width: 500px;
 	padding: 35px 25px;
 	border-radius: 20px;
 	background-color: rgb(255, 255, 255);
