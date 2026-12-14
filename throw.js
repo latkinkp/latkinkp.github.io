@@ -139,7 +139,7 @@ document.getElementById("maxT").textContent = "0.00";
 
 
 // Смена экрана ***************************************
-const DELTAT = 0.020;
+const DELTAT = 1 / 45;
 const G = 9.81;
 let time = 0;
 let lastFrame = 0;
