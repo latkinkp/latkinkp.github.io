@@ -82,6 +82,9 @@ new ResizeObserver(() =>
 // Создание мяча ***************************************
 const RAD = 10;
 const METER = 40;
+
+
+// Функции для канвы ***************************************
 function getCanvasX(_x)
 {
 	return RAD + _x;
@@ -89,6 +92,33 @@ function getCanvasX(_x)
 function getCanvasY(_y)
 {
 	return height - _y - RAD;
+}
+function drawArrow(_x0, _y0, _x, _y, _width, _style)
+{
+	if(_x - _x0 || _y - _y0)
+	{
+		// Рисуем линию
+		ctx.beginPath();
+		ctx.moveTo(_x0, _y0);
+		ctx.lineTo(_x, _y);
+		
+		// Определяем угол направления
+		const dx = _x - _x0;
+		const dy = _y - _y0;
+		const phi = (dy > 0) ? Math.acos(dx / Math.sqrt(dx * dx + dy * dy)) : 2 * Math.PI - Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
+
+		// Рисуем скосы стрелки
+		const dPhi = 18 * Math.PI / 20; // Угол должен быть тупым (пи - изначальный)
+		const dLenght = _width * 2;
+		ctx.moveTo(_x, _y);
+		ctx.lineTo(_x + dLenght * Math.cos(phi + dPhi), _y + dLenght * Math.sin(phi + dPhi));
+		ctx.moveTo(_x, _y);
+		ctx.lineTo(_x + dLenght * Math.cos(phi - dPhi), _y + dLenght * Math.sin(phi - dPhi));
+		ctx.lineWidth = _width;
+		ctx.strokeStyle = _style;
+		ctx.lineCap = "round";
+		ctx.stroke();
+	}
 }
 
 
@@ -142,32 +172,35 @@ function frame(_time)
 	// Обновляем поле
 	ctx.clearRect(0, 0, width, height);
 
-	// Оси
+	// Начало координат
 	ctx.beginPath();
-	// Параметры шрифта
 	ctx.fillStyle = "rgb(0, 0, 0)";
-	ctx.font = "32px sans-serif";
-	// X
 	ctx.moveTo(getCanvasX(0), getCanvasY(0));
 	ctx.lineTo(getCanvasX(METER), getCanvasY(0));
-	ctx.moveTo(width - 5, getCanvasY(0));
-	ctx.lineTo(width - 5 - METER, getCanvasY(0));
-	ctx.fillText("x", width - 35, getCanvasY(RAD));
-	// Y
 	ctx.moveTo(getCanvasX(0), getCanvasY(0));
 	ctx.lineTo(getCanvasX(0), getCanvasY(METER));
-	ctx.moveTo(getCanvasX(0), 5);
-	ctx.lineTo(getCanvasX(0), 5 + METER);
-	ctx.fillText("y", getCanvasX(RAD), 35);
-	// Параметры линии
 	ctx.lineWidth = 5;
 	ctx.strokeStyle = "black";
 	ctx.lineCap = "round";
 	ctx.stroke();
 
+	// Оси
+	ctx.font = "32px sans-serif";
+	drawArrow(width - 5 - METER, getCanvasY(0), width - 5, getCanvasY(0), 5, "rgb(0, 0, 0)");
+	ctx.fillText("x", width - 35, getCanvasY(RAD));
+	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)");
+	ctx.fillText("y", getCanvasX(RAD), 35);
+
+	// X-проекция
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(240, 120, 100)");
+	// Y-проекция
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)");
+	// Вектор скорости
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)");
 	// Мяч
 	ctx.beginPath();
-	ctx.arc(getCanvasX(Math.round(ball.x * METER)), getCanvasY(Math.round(ball.y * METER)), RAD, 0, Math.PI * 2);
+	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
+	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
 }
