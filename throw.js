@@ -168,10 +168,6 @@ document.getElementById("maxT").textContent = "0.00";
 
 // Смена экрана ***************************************
 const DELTAT = 1 / 45;
-<<<<<<< Updated upstream
-const G = 9.81;
-=======
->>>>>>> Stashed changes
 let time = 0;
 let lastFrame = 0;
 function frame(_time)
