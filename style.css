@@ -142,7 +142,15 @@ input[type="radio"]
 }
 
 
-.tabs label
+.radioInput
+{
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+
+label
 {
 	display: flex;
 	align-items: center;
@@ -153,6 +161,7 @@ input[type="radio"]
 }
 
 
+.radioInput input[type="radio"]:checked + label,
 #tabCard:checked ~ .tabs label[for="tabCard"],
 #tabCV:checked ~ .tabs label[for="tabCV"],
 #tabScience:checked ~ .tabs label[for="tabScience"],

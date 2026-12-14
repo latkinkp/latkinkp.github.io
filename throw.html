@@ -43,6 +43,19 @@
                		<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="angle"></input></p>
 					<p align="center"><span class="entxt">Throw height [m]</span><span class="rutxt">Высота броска [м]</span></p>
                		<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="cliff"></input></p>
+					<div class="radioInput">
+						<input type="radio" id="earthApprox" name="gravity" value="10" checked><label for="earthApprox"><span class="entxt">Earth (approximately 10 m/s²)</span><span class="rutxt">Земля (приблизительно: 10 м/с²)</span></label>
+						<input type="radio" id="moon" name="gravity" value="1.62"><label for="moon"><span class="entxt">Moon (1.62 m/s²)</span><span class="rutxt">Луна (1.62 м/с²)</span></label>
+						<input type="radio" id="sun" name="gravity" value="273.10"><label for="sun"><span class="entxt">Sun (273.10 m/s²)</span><span class="rutxt">Солнце (273.10 м/с²)</span></label>
+						<input type="radio" id="mercury" name="gravity" value="3.70"><label for="mercury"><span class="entxt">Mercury (3.70 m/s²)</span><span class="rutxt">Меркурий (3.70 м/с²)</span></label>
+						<input type="radio" id="venus" name="gravity" value="8.88"><label for="venus"><span class="entxt">Venus (8.88 m/s²)</span><span class="rutxt">Венера (8.88 м/с²)</span></label>
+						<input type="radio" id="earth" name="gravity" value="9.81"><label for="earth"><span class="entxt">Earth (9.81 m/s²)</span><span class="rutxt">Земля (9.81 м/с²)</span></label>
+						<input type="radio" id="mars" name="gravity" value="3.86"><label for="mars"><span class="entxt">Mars (3.86 m/s²)</span><span class="rutxt">Марс (3.86 м/с²)</span></label>
+						<input type="radio" id="jupiter" name="gravity" value="24.79"><label for="jupiter"><span class="entxt">Jupiter (24.79 m/s²)</span><span class="rutxt">Юпитер (24.79 м/с²)</span></label>
+						<input type="radio" id="saturn" name="gravity" value="10.44"><label for="saturn"><span class="entxt">Saturn (10.44 m/s²)</span><span class="rutxt">Сатурн (10.44 м/с²)</span></label>
+						<input type="radio" id="uranus" name="gravity" value="8.86"><label for="uranus"><span class="entxt">Uranus (8.86 m/s²)</span><span class="rutxt">Уран (8.86 м/с²)</span></label>
+						<input type="radio" id="neptune" name="gravity" value="11.09"><label for="neptune"><span class="entxt">Neptune (11.09 m/s²)</span><span class="rutxt">Нептун (11.09 м/с²)</span></label>
+					</div>
 				</div>
 				<div class="sheet" style="height: 400px;">
 					<div id="scene">

@@ -1,7 +1,9 @@
 // Начальные условия ***************************************
 let velocity = 10;
+let velocity = 5;
 let angle = 60;
 let cliff = 0;
+let g = 10;
 
 
 // Изменение значения поля скорости броска ***************************************
@@ -18,6 +20,7 @@ velocityInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
+	ballReset();
 });
 velocityInput.value = String(velocity);
 
@@ -36,6 +39,7 @@ angleInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
+	ballReset();
 });
 angleInput.value = String(angle);
 
@@ -54,8 +58,26 @@ cliffInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
+	ballReset();
 });
 cliffInput.value = String(cliff);
+
+
+// Изменение значения ускорения свободного падения ***************************************
+const gravityInput = document.querySelectorAll('input[name="gravity"]');
+gravityInput.forEach((radio) => 
+{
+	radio.addEventListener("change", () => 
+	{
+		const selectedGravity = document.querySelector('input[name="gravity"]:checked');
+		g = parseFloat(selectedGravity.value);
+		document.getElementById("maxH").textContent = "0.00";
+		document.getElementById("maxL").textContent = "0.00";
+		document.getElementById("maxT").textContent = "0.00";
+		ballReset();
+	});
+});
+document.querySelector('#earthApprox').checked = true;
 
 
 // Создание объекта canvas ***************************************
@@ -130,6 +152,13 @@ let ball =
 	vx: velocity * Math.cos(angle * Math.PI / 180),
 	vy: velocity * Math.sin(angle * Math.PI / 180)
 };
+function ballReset()
+{
+	ball.x = 0;
+	ball.y = cliff;
+	ball.vx = velocity * Math.cos(angle * Math.PI / 180);
+	ball.vy = velocity * Math.sin(angle * Math.PI / 180);
+}
 
 
 //Дальность полета и максимальная высота ***************************************
@@ -140,7 +169,10 @@ document.getElementById("maxT").textContent = "0.00";
 
 // Смена экрана ***************************************
 const DELTAT = 1 / 45;
+<<<<<<< Updated upstream
 const G = 9.81;
+=======
+>>>>>>> Stashed changes
 let time = 0;
 let lastFrame = 0;
 function frame(_time)
@@ -151,7 +183,7 @@ function frame(_time)
 	lastFrame = _time;
 	time += DELTAT;
 	ball.x += ball.vx * DELTAT;
-	ball.vy -= G * DELTAT;
+	ball.vy -= g * DELTAT;
 	ball.y += ball.vy * DELTAT;
 	if(parseFloat(document.getElementById("maxH").textContent) < ball.y)
 	{
@@ -163,10 +195,7 @@ function frame(_time)
 		document.getElementById("maxL").textContent = ball.x.toFixed(2);
 		document.getElementById("maxT").textContent = time.toFixed(2);
 		time = 0;
-		ball.x = 0;
-		ball.y = cliff;
-		ball.vx = velocity * Math.cos(angle * Math.PI / 180);
-		ball.vy = velocity * Math.sin(angle * Math.PI / 180);
+		ballReset();
 	}
 
 	// Обновляем поле
@@ -199,8 +228,8 @@ function frame(_time)
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)");
 	// Мяч
 	ctx.beginPath();
-	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
+	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
 }
