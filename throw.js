@@ -1,5 +1,4 @@
 // Начальные условия ***************************************
-let velocity = 10;
 let velocity = 5;
 let angle = 60;
 let cliff = 0;
