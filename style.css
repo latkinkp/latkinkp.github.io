@@ -99,8 +99,19 @@ li
 
 ol, ul
 {
-	padding-left: 25px
+	padding-left: 25px;
 }
+
+
+hr
+{
+	border: none;
+	border-radius: 2px;
+	height: 4px;
+	width: 85%;
+	background: silver;
+}
+
 
 
 input
