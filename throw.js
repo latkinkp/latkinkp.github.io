@@ -224,6 +224,7 @@ function frame(_time)
 	// Мяч
 	ctx.beginPath();
 	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
+	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
