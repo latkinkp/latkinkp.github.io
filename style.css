@@ -113,14 +113,38 @@ hr
 }
 
 
-
-input
+input[type="text"]
 {
 	font-family: "Source Sans 3", sans-serif;
 	padding: 4px;
 	width: 175px;
 	margin: 5px 0px;
 	border-radius: 10px;
+}
+
+
+input[type="range"]
+{
+	width: 100%;
+	margin: 5px 0px;
+	accent-color: rgb(240, 120, 100);
+}
+
+
+option
+{
+	padding: 0px;
+}
+
+
+datalist
+{
+	display: flex;
+	flex-direction: column; 
+	justify-content: space-between;
+	writing-mode: vertical-lr;
+	width: 100%;
+	margin: 0px;
 }
 
 
@@ -225,7 +249,7 @@ label
 }
 
 
-/* Виды размера текста ***************************************/
+/* Виды размера текста и иконок ***************************************/
 
 
 #fontLarge:checked ~ .tabs h1
