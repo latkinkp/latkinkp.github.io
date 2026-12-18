@@ -79,6 +79,23 @@ gravityInput.forEach((radio) =>
 document.querySelector('#earthApprox').checked = true;
 
 
+// Изменение значения замедления ***************************************
+const slowInput = document.querySelectorAll('input[name="slow"]');
+slowInput.forEach((radio) => 
+{
+	radio.addEventListener("change", () => 
+	{
+		const selectedSlow = document.querySelector('input[name="slow"]:checked');
+		framet = DELTAT * parseFloat(selectedSlow.value);
+		document.getElementById("maxH").textContent = "0.00";
+		document.getElementById("maxL").textContent = "0.00";
+		document.getElementById("maxT").textContent = "0.00";
+		ballReset();
+	});
+});
+document.querySelector('#one').checked = true;
+
+
 // Создание объекта canvas ***************************************
 const scene = document.querySelector("#scene");
 const canvas = document.querySelector("#canvas");
@@ -160,22 +177,16 @@ function ballReset()
 }
 
 
-//Дальность полета и максимальная высота ***************************************
+// Дальность полета и максимальная высота ***************************************
 document.getElementById("maxH").textContent = "0.00";
 document.getElementById("maxL").textContent = "0.00";
 document.getElementById("maxT").textContent = "0.00";
 
 
-// Смена экрана ***************************************
-const DELTAT = 1 / 45;
-let time = 0;
-let lastFrame = 0;
-function frame(_time)
+// Обновление физики и рисование ***************************************
+const DELTAT = 1 / 90;
+function draw()
 {
-	requestAnimationFrame(frame);
-
-	if(_time - lastFrame < DELTAT*1000) return;
-	lastFrame = _time;
 	time += DELTAT;
 	ball.x += ball.vx * DELTAT;
 	ball.vy -= g * DELTAT;
@@ -230,5 +241,21 @@ function frame(_time)
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
+}
+
+
+// Реализация смены кадров и замедления
+let time = 0;
+let lastFrame = 0;
+let framet = DELTAT;
+function frame(timestamp)
+{
+	requestAnimationFrame(frame);
+	if (timestamp - lastFrame < framet * 1000)
+	{
+		return;
+	}
+	lastFrame = timestamp;
+	draw();
 }
 requestAnimationFrame(frame);
