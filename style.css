@@ -131,12 +131,6 @@ input[type="range"]
 }
 
 
-option
-{
-	padding: 0px;
-}
-
-
 datalist
 {
 	display: flex;
@@ -145,6 +139,13 @@ datalist
 	writing-mode: vertical-lr;
 	width: 100%;
 	margin: 0px;
+}
+
+
+datalist option
+{
+	padding: 0px;
+	transform: rotate(225deg);
 }
 
 

@@ -156,16 +156,10 @@ document.getElementById("maxL").textContent = "0.00";
 document.getElementById("maxT").textContent = "0.00";
 
 
-// Смена экрана ***************************************
-const DELTAT = 1 / 45;
-let time = 0;
-let lastFrame = 0;
-function frame(_time)
+// Обновление физики и рисование ***************************************
+const DELTAT = 1 / 90;
+function draw()
 {
-	requestAnimationFrame(frame);
-
-	if(_time - lastFrame < DELTAT*1000) return;
-	lastFrame = _time;
 	time += DELTAT;
 	ball.x += ball.vx * DELTAT;
 	ball.vy -= g * DELTAT;
@@ -200,17 +194,17 @@ function frame(_time)
 
 	// Оси
 	ctx.font = "32px sans-serif";
-	drawArrow(width - 5 - METER, getCanvasY(0), width - 5, getCanvasY(0), 5, "rgb(0, 0, 0)");
+	drawArrow(width - 5 - METER, getCanvasY(0), width - 5, getCanvasY(0), 5, "rgb(0, 0, 0)", ctx);
 	ctx.fillText("x", width - 35, getCanvasY(RAD));
-	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)");
+	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)", ctx);
 	ctx.fillText("y", getCanvasX(RAD), 35);
 
 	// X-проекция
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)");
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)", ctx);
 	// Y-проекция
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)");
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)", ctx);
 	// Вектор скорости
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)");
+	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)", ctx);
 	// Мяч
 	ctx.beginPath();
 	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
@@ -220,5 +214,21 @@ function frame(_time)
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
+}
+
+
+// Реализация смены кадров и замедления
+let time = 0;
+let lastFrame = 0;
+let framet = DELTAT;
+function frame(timestamp)
+{
+	requestAnimationFrame(frame);
+	if (timestamp - lastFrame < framet * 1000)
+	{
+		return;
+	}
+	lastFrame = timestamp;
+	draw();
 }
 requestAnimationFrame(frame);
