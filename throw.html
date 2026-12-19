@@ -55,9 +55,10 @@
 				<div class="sheet">
 					<h1 align="center"><span class="entxt">Initial Conditions</span><span class="rutxt">Начальные условия</span></h1>
 					<div>
-						<label for="velocity"><span class="entxt">Throw velocity [m/s]:<br><i class="ghostxt">snowball: 10-15&nbspm/s&emsp;football: 20-35&nbspm/s&emsp;arrow: 50-100&nbspm/s</i></span><span class="rutxt">Скорость броска [м/с]:<br><i  class="ghostxt">снежок: 10-15&nbspм/с&emsp;футбольный мяч: 20-35&nbspм/с&emsp;стрела: 50-100&nbspм/с</i></span></label>
-						<input type="range" id="velocity" min="1" max="13" value="5" step="1"  list="velocities"/>
+						<label for="velocity"><span class="entxt">Throw velocity [m/s]:<br><i class="ghostxt">snowball: 10-15&nbspm/s&emsp;football: 20-30&nbspm/s&emsp;arrow: 50-100&nbspm/s</i></span><span class="rutxt">Скорость броска [м/с]:<br><i  class="ghostxt">снежок: 10-15&nbspм/с&emsp;футбольный мяч: 20-30&nbspм/с&emsp;стрела: 50-100&nbspм/с</i></span></label>
+						<input type="range" id="velocity" min="0" max="13" value="5" step="1"  list="velocities"/>
 						<datalist id="velocities">
+							<option value="0" label="0"></option>
 							<option value="1" label="1"></option>
 							<option value="2" label="2"></option>
 							<option value="3" label="3"></option>
@@ -74,7 +75,7 @@
 						</datalist>
 					</div>
                				<div>
-						<label for="cliff"><span class="entxt">Throw angle [°]:</span><span class="rutxt">Угол броска [°]:</span></label>
+						<label for="cliff"><span class="entxt">Throw angle [°]:<br><i class="ghostxt">same range at 30° and 60°</i></span><span class="rutxt">Угол броска [°]:<br><i class="ghostxt">одинаковая дальность полета при 30° и 60°</i></span></label>
 						<input type="range" id="angle" min="-90" max="90" value="30" step="5"  list="angles"/>
 						<datalist id="angles">
 							<option value="-90" label="-90"></option>
@@ -93,7 +94,7 @@
 						</datalist>
 					</div>
                				<div>
-						<label for="cliff"><span class="entxt">Throw height [m]:</span><span class="rutxt">Высота броска [м]:</span></label>
+						<label for="cliff"><span class="entxt">Throw height [m]:<br><i class="ghostxt">chest height: 1.5&nbspm&emsp;second floor: 3-3.5&nbspm</i></span><span class="rutxt">Высота броска [м]:<br><i class="ghostxt">уровень груди: 1.5&nbspм&emsp;второй этаж: 3-3.5&nbspм</i></span></label>
 						<input type="range" id="cliff" min="0" max="5" value="0" step="0.25"  list="cliffs"/>
 						<datalist id="cliffs">
 							<option value="0" label="0"></option>
