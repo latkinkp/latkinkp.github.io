@@ -138,7 +138,7 @@ function getCanvasY(_y)
 
 // Создание мяча ***************************************
 const RAD = 10;
-const METER = 40;
+const METER = 30;
 let ball =
 {
 	x: 0,
