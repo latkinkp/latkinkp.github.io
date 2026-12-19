@@ -1,4 +1,4 @@
-import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/drawArrow.js";
+import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
 
 
 // Начальные условия ***************************************
