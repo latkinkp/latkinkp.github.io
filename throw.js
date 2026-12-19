@@ -4,9 +4,15 @@ import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
 
 // Начальные условия ***************************************
 let velocity = 5;
-let angle = 60;
+let angle = 30;
 let cliff = 0;
 let g = 10;
+
+
+// Дальность полета и максимальная высота ***************************************
+document.getElementById("maxH").textContent = "0.00";
+document.getElementById("maxL").textContent = "0.00";
+document.getElementById("maxT").textContent = "0.00";
 
 
 // Изменение значения ускорения свободного падения ***************************************
@@ -30,51 +36,48 @@ document.querySelector('#earthApprox').checked = true;
 const velocityInput = document.querySelector("#velocity");
 velocityInput.addEventListener("input", () => 
 {
-	let tmp = velocityInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = (tmp == "") ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 900) ? "900" : tmp;
-	velocity = parseFloat(tmp);
-	velocityInput.value = tmp;
+	switch(parseInt(velocityInput.value))
+	{
+		case 6: velocity = 10; break;
+		case 7: velocity = 15; break;
+		case 8: velocity = 20; break;
+		case 9: velocity = 25; break;
+		case 10: velocity = 30; break;
+		case 11: velocity = 40; break;
+		case 12: velocity = 50; break;
+		case 13: velocity = 100; break;
+		default: velocity = parseInt(velocityInput.value);
+	}
+	console.log(velocity);
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-velocityInput.value = String(velocity);
 
 
 // Изменение значения поля угла броска ***************************************
 const angleInput = document.querySelector("#angle");
 angleInput.addEventListener("input", () => 
 {
-	let tmp = angleInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = tmp == "" ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 90) ? "90" : tmp;
-	angle = parseFloat(tmp);
-	angleInput.value = tmp;
+	angle = parseFloat(angleInput.value);
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-angleInput.value = String(angle);
 
 
-// Изменение значения поля угла броска ***************************************
+// Изменение значения поля высоты броска ***************************************
 const cliffInput = document.querySelector("#cliff");
 cliffInput.addEventListener("input", () => 
 {
-	cliff = cliffInput.value * 0.05;
+	cliff = parseFloat(cliffInput.value);
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-cliffInput.value = String(cliff);
 
 
 // Изменение значения замедления ***************************************
@@ -94,13 +97,10 @@ slowInput.forEach((radio) =>
 document.querySelector('#one').checked = true;
 
 
-// Создание объекта canvas ***************************************
+// Подготовка рабочего поля ***************************************
 const scene = document.querySelector("#scene");
 const canvas = document.querySelector("#canvas");
 const ctx = canvas.getContext("2d");
-
-
-// Подготовка рабочего поля ***************************************
 let width = 0; 
 let height = 0;
 new ResizeObserver(() => 
@@ -115,11 +115,6 @@ new ResizeObserver(() =>
 }).observe(scene);
 
 
-// Создание мяча ***************************************
-const RAD = 10;
-const METER = 40;
-
-
 // Функции для канвы ***************************************
 function getCanvasX(_x)
 {
@@ -132,6 +127,8 @@ function getCanvasY(_y)
 
 
 // Создание мяча ***************************************
+const RAD = 10;
+const METER = 40;
 let ball =
 {
 	x: 0,
@@ -147,11 +144,6 @@ function ballReset()
 	ball.vy = velocity * Math.sin(angle * Math.PI / 180);
 }
 
-
-// Дальность полета и максимальная высота ***************************************
-document.getElementById("maxH").textContent = "0.00";
-document.getElementById("maxL").textContent = "0.00";
-document.getElementById("maxT").textContent = "0.00";
 
 
 // Обновление физики и рисование ***************************************

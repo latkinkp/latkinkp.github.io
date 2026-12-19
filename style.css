@@ -146,6 +146,7 @@ datalist option
 {
 	padding: 0px;
 	transform: rotate(225deg);
+	user-select: none;
 }
 
 
@@ -195,6 +196,7 @@ label
 	padding: 8px;
 	border-radius: 25px;
 	user-select: none;
+	justify-content: center;
 }
 
 

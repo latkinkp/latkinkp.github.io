@@ -54,25 +54,59 @@
 				</div>
 				<div class="sheet">
 					<h1 align="center"><span class="entxt">Initial Conditions</span><span class="rutxt">Начальные условия</span></h1>
-					<p align="center"><span class="entxt">Throw velocity [m/s]:</span><span class="rutxt">Скорость броска [м/с]:</span></p>
-					<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="velocity"></input></p>
-					<p align="center"><span class="entxt">Throw angle [°]:</span><span class="rutxt">Угол броска [°]:</span></p>
-               				<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="angle"></input></p>
-					<p align="center"><span class="entxt">Throw height [m]:</span><span class="rutxt">Высота броска [м]:</span></p>
+					<div>
+						<label for="velocity"><span class="entxt">Throw velocity [m/s]:</span><span class="rutxt">Скорость броска [м/с]:</span></label>
+						<input type="range" id="velocity" min="1" max="13" value="5" step="1"  list="velocities"/>
+						<datalist id="velocities">
+							<option value="1" label="1"></option>
+							<option value="2" label="2"></option>
+							<option value="3" label="3"></option>
+							<option value="4" label="4"></option>
+							<option value="5" label="5"></option>
+							<option value="6" label="10"></option>
+							<option value="7" label="15"></option>
+							<option value="8" label="20"></option>
+							<option value="9" label="25"></option>
+							<option value="10" label="30"></option>
+							<option value="11" label="40"></option>
+							<option value="12" label="50"></option>
+							<option value="13" label="100"></option>
+						</datalist>
+					</div>
                				<div>
-						<input type="range" id="cliff" min="0" max="100" value="0" step="5"  list="values"/>
-						<datalist id="values">
+						<label for="cliff"><span class="entxt">Throw angle [°]:</span><span class="rutxt">Угол броска [°]:</span></label>
+						<input type="range" id="angle" min="-90" max="90" value="30" step="5"  list="angles"/>
+						<datalist id="angles">
+							<option value="-90" label="-90"></option>
+							<option value="-75" label="-75"></option>
+							<option value="-60" label="-60"></option>
+							<option value="-45" label="-45"></option>
+							<option value="-30" label="-30"></option>
+							<option value="-15" label="-15"></option>
 							<option value="0" label="0"></option>
-							<option value="10" label="0.5"></option>
-							<option value="20" label="1"></option>
-							<option value="30" label="1.5"></option>
-							<option value="40" label="2"></option>
-							<option value="50" label="2.5"></option>
-							<option value="60" label="3"></option>
-							<option value="70" label="3.5"></option>
-							<option value="80" label="4"></option>
-							<option value="90" label="4.5"></option>
-							<option value="100" label="5"></option>
+							<option value="15" label="15"></option>
+							<option value="30" label="30"></option>
+							<option value="45" label="45"></option>
+							<option value="60" label="60"></option>
+							<option value="75" label="75"></option>
+							<option value="90" label="90"></option>
+						</datalist>
+					</div>
+               				<div>
+						<label for="cliff"><span class="entxt">Throw height [m]:</span><span class="rutxt">Высота броска [м]:</span></label>
+						<input type="range" id="cliff" min="0" max="5" value="0" step="0.25"  list="cliffs"/>
+						<datalist id="cliffs">
+							<option value="0" label="0"></option>
+							<option value="0.5" label="0.5"></option>
+							<option value="1" label="1"></option>
+							<option value="1.5" label="1.5"></option>
+							<option value="2" label="2"></option>
+							<option value="2.5" label="2.5"></option>
+							<option value="3" label="3"></option>
+							<option value="3.5" label="3.5"></option>
+							<option value="4" label="4"></option>
+							<option value="4.5" label="4.5"></option>
+							<option value="5" label="5"></option>
 						</datalist>
 					</div>
 				</div>
