@@ -12,7 +12,7 @@ let g = 10;
 const velocityInput = document.querySelector("#velocity");
 velocityInput.addEventListener("input", () => 
 {
-	tmp = velocityInput.value;
+	let tmp = velocityInput.value;
 	tmp = tmp.replace(/\D/g, "");
 	tmp = tmp.replace(/^0+/, "");
 	tmp = (tmp == "") ? "0" : tmp;
@@ -31,7 +31,7 @@ velocityInput.value = String(velocity);
 const angleInput = document.querySelector("#angle");
 angleInput.addEventListener("input", () => 
 {
-	tmp = angleInput.value;
+	let tmp = angleInput.value;
 	tmp = tmp.replace(/\D/g, "");
 	tmp = tmp.replace(/^0+/, "");
 	tmp = tmp == "" ? "0" : tmp;
@@ -50,7 +50,7 @@ angleInput.value = String(angle);
 const cliffInput = document.querySelector("#cliff");
 cliffInput.addEventListener("input", () => 
 {
-	tmp = cliffInput.value;
+	let tmp = cliffInput.value;
 	tmp = tmp.replace(/\D/g, "");
 	tmp = tmp.replace(/^0+/, "");
 	tmp = tmp == "" ? "0" : tmp;
@@ -160,7 +160,7 @@ document.getElementById("maxT").textContent = "0.00";
 
 
 // Обновление физики и рисование ***************************************
-const DELTAT = 1 / 120;
+const DELTAT = 1 / 90;
 function draw()
 {
 	time += DELTAT;
