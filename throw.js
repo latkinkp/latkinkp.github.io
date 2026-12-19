@@ -1,3 +1,4 @@
+// Испорт библиотеки с рисованием на координатской плоскости***************************************
 import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
 
 
@@ -6,6 +7,23 @@ let velocity = 5;
 let angle = 60;
 let cliff = 0;
 let g = 10;
+
+
+// Изменение значения ускорения свободного падения ***************************************
+const gravityInput = document.querySelectorAll('input[name="gravity"]');
+gravityInput.forEach((radio) => 
+{
+	radio.addEventListener("change", () => 
+	{
+		const selectedGravity = document.querySelector('input[name="gravity"]:checked');
+		g = parseFloat(selectedGravity.value);
+		document.getElementById("maxH").textContent = "0.00";
+		document.getElementById("maxL").textContent = "0.00";
+		document.getElementById("maxT").textContent = "0.00";
+		ballReset();
+	});
+});
+document.querySelector('#earthApprox').checked = true;
 
 
 // Изменение значения поля скорости броска ***************************************
@@ -50,36 +68,13 @@ angleInput.value = String(angle);
 const cliffInput = document.querySelector("#cliff");
 cliffInput.addEventListener("input", () => 
 {
-	let tmp = cliffInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = tmp == "" ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 5) ? "5" : tmp;
-	cliff = parseFloat(tmp);
-	cliffInput.value = tmp;
+	cliff = cliffInput.value * 0.05;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
 cliffInput.value = String(cliff);
-
-
-// Изменение значения ускорения свободного падения ***************************************
-const gravityInput = document.querySelectorAll('input[name="gravity"]');
-gravityInput.forEach((radio) => 
-{
-	radio.addEventListener("change", () => 
-	{
-		const selectedGravity = document.querySelector('input[name="gravity"]:checked');
-		g = parseFloat(selectedGravity.value);
-		document.getElementById("maxH").textContent = "0.00";
-		document.getElementById("maxL").textContent = "0.00";
-		document.getElementById("maxT").textContent = "0.00";
-		ballReset();
-	});
-});
-document.querySelector('#earthApprox').checked = true;
 
 
 // Изменение значения замедления ***************************************
@@ -211,7 +206,7 @@ function draw()
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)", ctx);
 	//Место старта
 	ctx.beginPath();
-	ctx.arc(getCanvasX(0), getCanvasY(parseFloat(cliffInput.value) * METER), RAD/2, 0, Math.PI * 2);
+	ctx.arc(getCanvasX(0), getCanvasY(cliff * METER), RAD/2, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
 	// Место приземления
