@@ -209,11 +209,17 @@ function draw()
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)", ctx);
 	// Вектор скорости
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)", ctx);
-	// Мяч
+	//Место старта
 	ctx.beginPath();
-	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
+	ctx.arc(getCanvasX(0), getCanvasY(parseFloat(cliffInput.value) * METER), RAD/2, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
+	// Место приземления
+	ctx.beginPath();
+	ctx.arc(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)), getCanvasY(0), RAD/2, 0, Math.PI * 2);
+	ctx.fillStyle = "rgb(240, 120, 100)";
+	ctx.fill();
+	// Мяч
 	ctx.beginPath();
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
