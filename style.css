@@ -115,38 +115,62 @@ hr
 
 input[type="text"]
 {
-	font-family: "Source Sans 3", sans-serif;
+	display: flex;
+	margin: 5px auto;
 	padding: 4px;
+	font-family: "Source Sans 3", sans-serif;
 	width: 175px;
-	margin: 5px 0px;
 	border-radius: 10px;
 }
 
 
 input[type="range"]
 {
-	width: 100%;
-	margin: 5px 0px;
+	display: flex;
+	margin: 5px auto;
+	width: 98%;
+	cursor: pointer;
 	accent-color: rgb(240, 120, 100);
 }
 
 
 datalist
 {
+	margin: 0px;
 	display: flex;
 	flex-direction: column; 
 	justify-content: space-between;
 	writing-mode: vertical-lr;
 	width: 100%;
-	margin: 0px;
 }
 
 
-datalist option
+option
 {
 	padding: 0px;
 	transform: rotate(225deg);
 	user-select: none;
+	text-align: right;
+}
+
+
+button
+{
+	display: flex;
+  	margin: 5px auto;
+	cursor: pointer;
+	font-family: "Source Sans 3", sans-serif;
+	padding: 8px;
+	border: none;
+	border-radius: 25px;
+	color: rgb(0, 0, 0);
+	background-color: rgb(240, 120, 100);
+}
+
+
+button:active
+{
+	background-color: silver;
 }
 
 
@@ -267,13 +291,17 @@ label
 }
 
 
-#fontLarge:checked ~ .tabs .text
+#fontLarge:checked ~ .tabs .text,
+#fontLarge:checked ~ .tabs .text input,
+#fontLarge:checked ~ .tabs .text button
 {
 	font-size: 18px;
 }
 
 
-#fontSmall:checked ~ .tabs .text
+#fontSmall:checked ~ .tabs .text,
+#fontSmall:checked ~ .tabs .text input,
+#fontSmall:checked ~ .tabs .text button
 {
 	font-size: 15px;
 }
@@ -290,18 +318,6 @@ label
 {
 	width: 15px;
 	height: 15px;
-}
-
-
-#fontLarge:checked ~ .tabs .text input
-{
-	font-size: 18px;
-}
-
-
-#fontSmall:checked ~ .tabs .text input
-{
-	font-size: 15px;
 }
 
 

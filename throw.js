@@ -13,6 +13,7 @@ let g = 10;
 document.getElementById("maxH").textContent = "0.00";
 document.getElementById("maxL").textContent = "0.00";
 document.getElementById("maxT").textContent = "0.00";
+document.querySelector('#one').checked = true;
 
 
 // Изменение значения ускорения свободного падения ***************************************
@@ -94,7 +95,16 @@ slowInput.forEach((radio) =>
 		ballReset();
 	});
 });
-document.querySelector('#one').checked = true;
+
+
+const refreshInput = document.querySelector("#refresh");
+refreshInput.addEventListener("click", () => 
+{
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
+	ballReset();
+});
 
 
 // Подготовка рабочего поля ***************************************
