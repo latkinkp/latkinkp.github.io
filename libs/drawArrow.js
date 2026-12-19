@@ -62,4 +62,21 @@ function drawDoubleArrow(_x0, _y0, _x, _y, _width, _style, _ctx)
 }
 
 
-export {drawArrow, drawDoubleArrow};
+// Зарисовка квадратной меры метра
+function drawMeterSquare(_x, _y, _meter, _style, _ctx)
+{
+	if(_meter)
+	{	
+		// Рисуем квадрат
+		_ctx.beginPath();
+		_ctx.fillStyle = _style;
+		_ctx.rect(_x, _y, _meter, - _meter);
+		_ctx.fill();
+		_ctx.font = 0.75*_meter + "px sans-serif";
+		_ctx.fillText("1", _x - 0.75*_meter, _y - 0.25*_meter);
+		_ctx.fillText("1", _x + 0.25*_meter, _y + 0.75*_meter);
+	}
+}
+
+
+export {drawArrow, drawDoubleArrow, drawMeterSquare};

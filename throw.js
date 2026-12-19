@@ -1,4 +1,4 @@
-import {drawArrow, drawDoubleArrow} from "./libs/drawArrow.js";
+import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/drawArrow.js";
 
 
 // Начальные условия ***************************************
@@ -160,7 +160,7 @@ document.getElementById("maxT").textContent = "0.00";
 
 
 // Обновление физики и рисование ***************************************
-const DELTAT = 1 / 90;
+const DELTAT = 1 / 120;
 function draw()
 {
 	time += DELTAT;
@@ -201,6 +201,7 @@ function draw()
 	ctx.fillText("x", width - 35, getCanvasY(RAD));
 	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)", ctx);
 	ctx.fillText("y", getCanvasX(RAD), 35);
+	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(240, 120, 100)", ctx);
 
 	// X-проекция
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)", ctx);
