@@ -105,11 +105,11 @@ refreshInput.addEventListener("click", () =>
 });
 
 
-// Изменение значения скорости волны ***************************************
+// Изменение значения наблюдаемой аппликаты ***************************************
 const zObservedInput = document.querySelector("#zObserved");
 zObservedInput.addEventListener("input", () => 
 {
-	zObserved = parseFloat(zObservedInput.value);
+	zObserved = parseInt(zObservedInput.value);
 });
 
 
@@ -167,10 +167,11 @@ function draw()
 
 	// Рисуем волну
 	let waveValue0 = Math.cos(2*Math.PI*(time/period));
+	const numberOfPoints = (width - 2 * RAD) *10 / METER;
 	if(transverse)
 	{
 		ctx.beginPath();
-		for(let i=0; i<140; i++)
+		for(let i=0; i<numberOfPoints; i++)
 		{
 			ctx.moveTo(RAD+i*METER/10, height/2 - METER * amplitude *  waveValue0);
 			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(10*wavelength)));
@@ -184,7 +185,7 @@ function draw()
 	else
 	{
 		let opacityAmplitude = 0.1 * amplitude;
-		for(let i=0; i<140; i++)
+		for(let i=0; i<numberOfPoints; i++)
 		{
 			ctx.beginPath();
 			ctx.rect(RAD+i*METER/10, RAD, METER/10, height-2*RAD);
@@ -201,12 +202,9 @@ function draw()
 	ctx.font = "32px sans-serif";
 	drawArrow(RAD, height/2, width-RAD, height/2, 5, "rgb(0,0,0)", ctx);
 	ctx.fillText("z", width - 35, height/2-RAD);
-	for(let i=0; i<=14; i++)
+	const numberOfMarks = (width - 2 * RAD) / METER -1;
+	for(let i=0; i<numberOfMarks; i++)
 	{
-		if(2*RAD+i*METER >= width) 
-		{
-			break;
-		}
 		ctx.beginPath();
 		ctx.arc(RAD+i*METER, height/2, RAD/2, 0, Math.PI * 2);
 		ctx.fillStyle = "rgb(0, 0, 0)";
