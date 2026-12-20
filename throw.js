@@ -1,4 +1,4 @@
-// Испорт библиотеки с рисованием на координатской плоскости***************************************
+// Импорт библиотеки с рисованием на координатской плоскости***************************************
 import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
 
 
@@ -73,7 +73,12 @@ angleInput.addEventListener("input", () =>
 const cliffInput = document.querySelector("#cliff");
 cliffInput.addEventListener("input", () => 
 {
-	cliff = parseFloat(cliffInput.value);
+	switch(parseFloat(cliffInput.value))
+	{
+		case 5.5: cliff = 7.5; break;
+		case 6: cliff = 10; break;
+		default: cliff = parseFloat(cliffInput.value);
+	}
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
@@ -97,6 +102,7 @@ slowInput.forEach((radio) =>
 });
 
 
+// Нажатие кнопки обновления модели ***************************************
 const refreshInput = document.querySelector("#refresh");
 refreshInput.addEventListener("click", () => 
 {
