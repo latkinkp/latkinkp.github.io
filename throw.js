@@ -108,9 +108,9 @@ refreshInput.addEventListener("click", () =>
 function resetPage()
 {
 	document.querySelector('input[name="gravity"][value="10"]').checked = true;
-	velocityInput.value = velocity;
-	angleInput.value = angle;
-	cliffInput.value = cliff;
+	velocityInput.value = 5;
+	angleInput.value = 30;
+	cliffInput.value = 0;
 	document.querySelector('input[name="slow"][value="1"]').checked = true;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";

@@ -120,9 +120,9 @@ zObservedInput.addEventListener("input", () =>
 // Обновление страницы ***************************************
 function resetPage()
 {
-	periodInput.value = period;
-	velocityInput.value = velocity;
-	amplitudeInput.value = amplitude;
+	periodInput.value = 6; // 1
+	velocityInput.value = 2; //5
+	amplitudeInput.value = 3; // 3
 	document.getElementById("wavelength").textContent = wavelength;
 	document.querySelector('input[name="waveType"][value="transverse"]').checked = true;
 	document.querySelector('input[name="slow"][value="1"]').checked = true;
