@@ -156,7 +156,7 @@ function resetPhysics()
 
 
 // Обновление физики и рисование ***************************************
-const DELTAT = 1 / 90;
+const DELTAT = 1 / 60;
 function draw()
 {
 	// Обновляем время
