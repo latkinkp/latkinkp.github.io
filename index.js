@@ -1,3 +1,7 @@
+// Импорт библиотеки с курсами ***************************************
+import {getRubleRate, getDollarRate} from "./libs/rate.js";
+
+
 // Ожидаемая зарплата и функция форматирования ***************************************
 const salaryMin = 450000;
 const salaryMax = 600000;
@@ -10,39 +14,19 @@ function roundSalary(_salary)
 
 // Вывод ожидаемой зарплаты ***************************************
 document.getElementById("salaryTenge").textContent = roundSalary(salaryMin) + " - " + roundSalary(salaryMax);
-async function getRubleRate()
-{
-	const response = await fetch("https://kurs24.kz/api/convert?from=RUB&to=KZT&amount=100" );
-	if (!response.ok)
-	{
-		throw new Error("Ошибка запроса.");
-	}
-	const data = await response.json();
-	return data.result;
-}
 let RUBtoKZT = 0;
 getRubleRate().then(result => 
 {
-	RUBtoKZT = result / 100;
+	RUBtoKZT = result;
 	if ( RUBtoKZT )
 	{
 		document.getElementById("salaryRuble").textContent = roundSalary(salaryMin / RUBtoKZT) + " - " + roundSalary(salaryMax / RUBtoKZT);
 	}
 }).catch(console.error);
-async function getDollarRate()
-{
-	const response = await fetch("https://kurs24.kz/api/convert?from=USD&to=KZT&amount=100" );
-	if (!response.ok)
-	{
-		throw new Error("Ошибка запроса.");
-	}
-	const data = await response.json();
-	return data.result;
-}
 let DOLtoKZT = 0;
 getDollarRate().then(result => 
 {
-	DOLtoKZT = result / 100;
+	DOLtoKZT = result;
 	if ( DOLtoKZT )
 	{
 		document.getElementById("salaryDollar").textContent = roundSalary(salaryMin / DOLtoKZT) + " - " + roundSalary(salaryMax / DOLtoKZT);

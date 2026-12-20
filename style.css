@@ -126,6 +126,10 @@ input[type="text"],
 	border-color: black;
 	border-radius: 10px;
 }
+input[type="text"]:focus
+{
+	border-color: rgb(240, 120, 100);
+}
 .output
 {
 	border-color: silver;
