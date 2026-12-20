@@ -20,7 +20,7 @@ gravityInput.forEach((radio) =>
 		document.getElementById("maxH").textContent = "0.00";
 		document.getElementById("maxL").textContent = "0.00";
 		document.getElementById("maxT").textContent = "0.00";
-		ballReset();
+		resetPhysics();
 	});
 });
 
@@ -44,7 +44,7 @@ velocityInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	resetPhysics();
 });
 
 
@@ -56,7 +56,7 @@ angleInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	resetPhysics();
 });
 
 
@@ -73,7 +73,7 @@ cliffInput.addEventListener("input", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	resetPhysics();
 });
 
 
@@ -88,7 +88,7 @@ slowInput.forEach((radio) =>
 		document.getElementById("maxH").textContent = "0.00";
 		document.getElementById("maxL").textContent = "0.00";
 		document.getElementById("maxT").textContent = "0.00";
-		ballReset();
+		resetPhysics();
 	});
 });
 
@@ -100,7 +100,7 @@ refreshInput.addEventListener("click", () =>
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	resetPhysics();
 });
 
 
@@ -158,7 +158,7 @@ let ball =
 	vx: velocity * Math.cos(angle * Math.PI / 180),
 	vy: velocity * Math.sin(angle * Math.PI / 180)
 };
-function ballReset()
+function resetPhysics()
 {
 	ball.x = 0;
 	ball.y = cliff;
@@ -185,7 +185,7 @@ function draw()
 		document.getElementById("maxL").textContent = ball.x.toFixed(2);
 		document.getElementById("maxT").textContent = time.toFixed(2);
 		time = 0;
-		ballReset();
+		resetPhysics();
 	}
 
 	// Обновляем поле

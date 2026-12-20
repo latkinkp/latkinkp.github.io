@@ -29,7 +29,8 @@ periodInput.addEventListener("input", () =>
 		default: period=1; break;
 	}
 	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
-	wavelenth = period*velocity;
+	wavelength = period*velocity;
+	resetPhysics();
 });
 
 
@@ -53,6 +54,7 @@ velocityInput.addEventListener("input", () =>
 	}
 	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
 	wavelength = period*velocity;
+	resetPhysics();
 });
 
 
@@ -61,6 +63,7 @@ const amplitudeInput = document.querySelector("#amplitude");
 amplitudeInput.addEventListener("input", () => 
 {
 	amplitude = parseInt(amplitudeInput.value);
+	resetPhysics();
 });
 
 
@@ -80,6 +83,7 @@ waveTypeInput.forEach((radio) =>
 		{
 			transverse = false;
 		}
+		resetPhysics();
 	});
 });
 
@@ -92,6 +96,7 @@ slowInput.forEach((radio) =>
 	{
 		const selectedSlow = document.querySelector('input[name="slow"]:checked');
 		framet = DELTAT * parseFloat(selectedSlow.value);
+		resetPhysics();
 	});
 });
 
@@ -118,7 +123,7 @@ function resetPage()
 	periodInput.value = period;
 	velocityInput.value = velocity;
 	amplitudeInput.value = amplitude;
-	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	document.getElementById("wavelength").textContent = wavelength;
 	document.querySelector('input[name="waveType"][value="transverse"]').checked = true;
 	document.querySelector('input[name="slow"][value="1"]').checked = true;
 	zObservedInput.value = zObserved;
