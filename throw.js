@@ -30,7 +30,6 @@ gravityInput.forEach((radio) =>
 		ballReset();
 	});
 });
-document.querySelector('#earthApprox').checked = true;
 
 
 // Изменение значения поля скорости броска ***************************************
@@ -49,7 +48,6 @@ velocityInput.addEventListener("input", () =>
 		case 13: velocity = 100; break;
 		default: velocity = parseInt(velocityInput.value);
 	}
-	console.log(velocity);
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
@@ -67,7 +65,7 @@ angleInput.addEventListener("input", () =>
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-
+angleInput.value = angle;
 
 // Изменение значения поля высоты броска ***************************************
 const cliffInput = document.querySelector("#cliff");
@@ -111,6 +109,18 @@ refreshInput.addEventListener("click", () =>
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
+
+
+// Обновление страницы
+function resetPage()
+{
+	document.querySelector('input[name="gravity"][value="10"]').checked = true;
+	velocityInput.value = velocity;
+	angleInput.value = angle;
+	cliffInput.value = cliff;
+	document.querySelector('input[name="slow"][value="5"]').checked = true;
+}
+resetPage();
 
 
 // Подготовка рабочего поля ***************************************
