@@ -204,12 +204,12 @@ function draw()
 	ctx.stroke();
 
 	// Оси
+	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(0, 0, 0)", ctx);
 	ctx.font = "32px sans-serif";
 	drawArrow(width - 5 - METER, getCanvasY(0), width - 5, getCanvasY(0), 5, "rgb(0, 0, 0)", ctx);
-	ctx.fillText("x", width - 35, getCanvasY(RAD));
+	ctx.fillText("x", width - 35, height-2*RAD);
 	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)", ctx);
-	ctx.fillText("y", getCanvasX(RAD), 35);
-	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(0, 0, 0)", ctx);
+	ctx.fillText("y", 2*RAD, 35);
 
 	// X-проекция
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)", ctx);

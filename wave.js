@@ -17,20 +17,19 @@ periodInput.addEventListener("input", () =>
 {
 	switch(parseInt(periodInput.value))
 	{
-		case 0: period=0.01; break;
-		case 1: period=0.02; break;
-		case 2: period=0.05; break;
-		case 3: period=0.1; break;
-		case 4: period=0.2; break;
-		case 5: period=0.5; break;
-		case 6: period=1; break;
-		case 7: period=2; break;
-		case 8: period=5; break;
+		case 0: period=0.05; break;
+		case 1: period=0.1; break;
+		case 2: period=0.2; break;
+		case 3: period=0.5; break;
+		case 4: period=1; break;
+		case 5: period=2; break;
+		case 6: period=5; break;
 		default: period=1; break;
 	}
-	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(2));
 	wavelength = period*velocity;
 	resetPhysics();
+	console.log(period);
 });
 
 
@@ -47,12 +46,9 @@ velocityInput.addEventListener("input", () =>
 		case 4: velocity=20; break;
 		case 5: velocity=50; break;
 		case 6: velocity=343; break;
-		case 7: velocity=366; break;
-		case 8: velocity=518; break;
-		case 9: velocity=1481; break;
 		default: velocity=5; break;
 	}
-	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(2));
 	wavelength = period*velocity;
 	resetPhysics();
 });
@@ -120,7 +116,7 @@ zObservedInput.addEventListener("input", () =>
 // Обновление страницы ***************************************
 function resetPage()
 {
-	periodInput.value = 6; // 1
+	periodInput.value = 4; // 1
 	velocityInput.value = 2; //5
 	amplitudeInput.value = 3; // 3
 	document.getElementById("wavelength").textContent = wavelength;
@@ -201,10 +197,16 @@ function draw()
 
 	// Оси
 	ctx.globalAlpha = 1;
+	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(0, 0, 0)", ctx);
+	ctx.font = "32px sans-serif";
 	drawArrow(RAD, height/2, width-RAD, height/2, 5, "rgb(0,0,0)", ctx);
+	ctx.fillText("z", width - 35, height/2-RAD);
 	for(let i=0; i<=14; i++)
 	{
-		if(RAD+i*METER >= width) break;
+		if(2*RAD+i*METER >= width) 
+		{
+			break;
+		}
 		ctx.beginPath();
 		ctx.arc(RAD+i*METER, height/2, RAD/2, 0, Math.PI * 2);
 		ctx.fillStyle = "rgb(0, 0, 0)";
@@ -213,6 +215,7 @@ function draw()
 	if(transverse)
 	{
 		drawArrow(RAD, height-RAD, RAD, RAD, 5, "rgb(0,0,0)", ctx);
+		ctx.fillText("y", 2*RAD, 35);
 		for(let i=-5; i<=5; i++)
 		{
 			ctx.beginPath();
