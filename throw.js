@@ -9,13 +9,6 @@ let cliff = 0;
 let g = 10;
 
 
-// Дальность полета и максимальная высота ***************************************
-document.getElementById("maxH").textContent = "0.00";
-document.getElementById("maxL").textContent = "0.00";
-document.getElementById("maxT").textContent = "0.00";
-document.querySelector('#one').checked = true;
-
-
 // Изменение значения ускорения свободного падения ***************************************
 const gravityInput = document.querySelectorAll('input[name="gravity"]');
 gravityInput.forEach((radio) => 
@@ -65,7 +58,7 @@ angleInput.addEventListener("input", () =>
 	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-angleInput.value = angle;
+
 
 // Изменение значения поля высоты броска ***************************************
 const cliffInput = document.querySelector("#cliff");
@@ -172,7 +165,6 @@ function ballReset()
 	ball.vx = velocity * Math.cos(angle * Math.PI / 180);
 	ball.vy = velocity * Math.sin(angle * Math.PI / 180);
 }
-
 
 
 // Обновление физики и рисование ***************************************

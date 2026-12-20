@@ -35,7 +35,7 @@
 				<div class="sheet">
 					<h1 align="center"><span class="entxt">Initial Conditions</span><span class="rutxt">Начальные условия</span></h1>
 					<div>
-						<label for="period"><span class="entxt">Period [s]:<br><i class="ghostxt">snowball: 10-15&nbspm/s&emsp;football: 20-30&nbspm/s&emsp;arrow: 50-100&nbspm/s</i></span><span class="rutxt">Период [c]:<br><i  class="ghostxt">G&nbspбольшойоктавы: ≈0.01&nbspс&emsp;G&nbspконтроктавы: ≈0.02&nbspс&emsp;D#&nbspсубконтроктавы: ≈0.05&nbspс&emsp;</i></span></label>
+						<label for="period"><span class="entxt">Period [s]:<br><i class="ghostxt">G&nbsp of the great octave: ≈0.01&nbsps&emsp;G&nbspof the contra octave: ≈0.02&nbsps&emsp;D#&nbsp of the subcontra octave: ≈0.05&nbsps</i></span><span class="rutxt">Период [c]:<br><i  class="ghostxt">G&nbspбольшой октавы: ≈0.01&nbspс&emsp;G&nbspконтроктавы: ≈0.02&nbspс&emsp;D#&nbspсубконтроктавы: ≈0.05&nbspс</i></span></label>
 						<input type="range" id="period" min="0" max="8" value="6" step="1"  list="periods"/>
 						<datalist id="periods">
 							<option value="0" label="0.01"></option>
@@ -51,7 +51,7 @@
 					</div>
 					<div>
 						<label for="velocity"><span class="entxt">Wave Velocity [m/s]:<br><i class="ghostxt">wave on water with depth: 0.1&nbspm&nbsp—&nbsp1&nbspm/s, 0.4&nbspm&nbsp—&nbsp2&nbspm/s, 2.5&nbspm&nbsp—&nbsp5&nbspm/s, 10&nbspm&nbsp—&nbsp10&nbspm/s&emsp;longitudinal wave in air: 343&nbspm/s&emsp;wave in a corkboard: transverse&nbsp—&nbsp366&nbspm/s, longitudinal&nbsp—&nbsp366&nbspm/s&emsp;longitudinal wave in water: 1481&nbspm/s</i></span><span class="rutxt">Скорость волны [м/c]:<br><i  class="ghostxt">волна на воде с глубиной: 0.1&nbspм&nbsp—&nbsp1&nbspм/с, 0.4&nbspм&nbsp—&nbsp2&nbspм/с, 2.5&nbspм&nbsp—&nbsp5&nbspм/с, 10&nbspм&nbsp—&nbsp10&nbspм/с&emsp;продольная волна в воздухе: 343&nbspм/с&emsp;волна в пробковой доске: поперечная&nbsp—&nbsp366&nbspм/с, продольная&nbsp—&nbsp366&nbspм/с&emsp;продольная волна в воде: 1481&nbspм/с</i></span></label>
-						<input type="range" id="velocity" min="0" max="9" value="6" step="1"  list="velocities"/>
+						<input type="range" id="velocity" min="0" max="9" value="2" step="1"  list="velocities"/>
 						<datalist id="velocities">
 							<option value="0" label="1"></option> <!-- Волна на реке с глубиной 0.1 м -->
 							<option value="1" label="2"></option> <!-- Волна на реке с глубиной 0.4 м -->
@@ -67,7 +67,18 @@
 					</div>
 					<div>
 						<label for="wavelength"><span class="entxt">Wave Length [m]:</span><span class="rutxt">Длина волны [м]:</span></label>
-						<p id="wavelength"  class="output">0.00</p>
+						<p id="wavelength"  class="output">0.000</p>
+					</div>
+					<div>
+						<label for="amplitude"><span class="entxt">Amplitude [c. u.]:</span><span class="rutxt">Амплитуда [у. е.]:</span></label>
+						<input type="range" id="amplitude" min="1" max="5" value="3" step="1"  list="velocities"/>
+						<datalist id="amplitudes">
+							<option value="1" label="1"></option>
+							<option value="2" label="2"></option>
+							<option value="3" label="3"></option>
+							<option value="4" label="4"></option>
+							<option value="5" label="5"></option>
+						</datalist>
 					</div>
 					<label for="waveType"><span class="entxt">Type of Wave:</span><span class="rutxt">Тип волны:</span></label>
 					<div class="radioInput">
@@ -89,6 +100,30 @@
 					</div>
 					<button type="button" id="refresh">&nbsp&nbsp↻&nbsp&nbsp</button>
 				</div>
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Observe Z Coordinate</span><span class="rutxt">Наблюдение координаты Z</span></h1>
+					<div>
+						<label for="zObserved"><span class="entxt">Z Coordinate [m]:</span><span class="rutxt">Координата Z [m]:</span></label>
+						<input type="range" id="zObserved" min="0" max="14" value="0" step="1"  list="velocities"/>
+						<datalist id="amplitudes">
+							<option value="0" label="0"></option>
+							<option value="1" label="1"></option>
+							<option value="2" label="2"></option>
+							<option value="3" label="3"></option>
+							<option value="4" label="4"></option>
+							<option value="5" label="5"></option>
+							<option value="6" label="6"></option>
+							<option value="7" label="7"></option>
+							<option value="8" label="8"></option>
+							<option value="9" label="9"></option>
+							<option value="10" label="10"></option>
+							<option value="11" label="11"></option>
+							<option value="12" label="12"></option>
+							<option value="13" label="13"></option>
+							<option value="14" label="14"></option>
+						</datalist>
+					</div>
+				</div>
 			</div>
 		</div>
 
@@ -105,7 +140,7 @@
 		<a href="#top" class="homeButton"><img src="./images/buttonHome.png" width="45px" height=45px"></img></a>
 		
 		<!-- Скрипт -->
-		<script type="module" src="./throw.js"></script>
+		<script type="module" src="./wave.js"></script>
 		<script type="module" src="./year.js"></script>
 	</body>
 </html>

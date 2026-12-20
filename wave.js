@@ -3,53 +3,85 @@ import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
 
 
 // Начальные условия ***************************************
+let period = 1;
 let velocity = 5;
-let angle = 30;
-let cliff = 0;
-let g = 10;
+let wavelength = 5;
+let amplitude = 3;
+let transverse = true;
+let zObserved = 0;
 
 
-// Дальность полета и максимальная высота ***************************************
-document.getElementById("maxH").textContent = "0.00";
-document.getElementById("maxL").textContent = "0.00";
-document.getElementById("maxT").textContent = "0.00";
-document.querySelector('#one').checked = true;
+// Изменение значения периода ***************************************
+const periodInput = document.querySelector("#period");
+periodInput.addEventListener("input", () => 
+{
+	switch(parseInt(periodInput.value))
+	{
+		case 0: period=0.01; break;
+		case 1: period=0.02; break;
+		case 2: period=0.05; break;
+		case 3: period=0.1; break;
+		case 4: period=0.2; break;
+		case 5: period=0.5; break;
+		case 6: period=1; break;
+		case 7: period=2; break;
+		case 8: period=5; break;
+		default: period=1; break;
+	}
+	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	wavelenth = period*velocity;
+});
 
 
-// Изменение значения поля скорости броска ***************************************
+// Изменение значения скорости волны ***************************************
 const velocityInput = document.querySelector("#velocity");
 velocityInput.addEventListener("input", () => 
 {
 	switch(parseInt(velocityInput.value))
 	{
-		case 6: velocity = 10; break;
-		case 7: velocity = 15; break;
-		case 8: velocity = 20; break;
-		case 9: velocity = 25; break;
-		case 10: velocity = 30; break;
-		case 11: velocity = 40; break;
-		case 12: velocity = 50; break;
-		case 13: velocity = 100; break;
-		default: velocity = parseInt(velocityInput.value);
+		case 0: velocity=1; break;
+		case 1: velocity=2; break;
+		case 2: velocity=5; break;
+		case 3: velocity=10; break;
+		case 4: velocity=20; break;
+		case 5: velocity=50; break;
+		case 6: velocity=343; break;
+		case 7: velocity=366; break;
+		case 8: velocity=518; break;
+		case 9: velocity=1481; break;
+		default: velocity=5; break;
 	}
-	document.getElementById("maxH").textContent = "0.00";
-	document.getElementById("maxL").textContent = "0.00";
-	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	wavelength = period*velocity;
 });
 
 
-// Изменение значения поля угла броска ***************************************
-const angleInput = document.querySelector("#angle");
-angleInput.addEventListener("input", () => 
+// Изменение значения амплитуды***************************************
+const amplitudeInput = document.querySelector("#amplitude");
+amplitudeInput.addEventListener("input", () => 
 {
-	angle = parseFloat(angleInput.value);
-	document.getElementById("maxH").textContent = "0.00";
-	document.getElementById("maxL").textContent = "0.00";
-	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	amplitude = parseInt(amplitudeInput.value);
 });
-angleInput.value = angle;
+
+
+// Изменение значения замедления ***************************************
+const waveTypeInput = document.querySelectorAll('input[name="waveType"]');
+waveTypeInput.forEach((radio) => 
+{
+	radio.addEventListener("change", () => 
+	{
+		const selectedWaveType = document.querySelector('input[name="waveType"]:checked');
+		console.log(selectedWaveType.value);
+		if(selectedWaveType.value == "transverse")
+		{
+			transverse = true;
+		}
+		else
+		{
+			transverse = false;
+		}
+	});
+});
 
 
 // Изменение значения замедления ***************************************
@@ -60,10 +92,6 @@ slowInput.forEach((radio) =>
 	{
 		const selectedSlow = document.querySelector('input[name="slow"]:checked');
 		framet = DELTAT * parseFloat(selectedSlow.value);
-		document.getElementById("maxH").textContent = "0.00";
-		document.getElementById("maxL").textContent = "0.00";
-		document.getElementById("maxT").textContent = "0.00";
-		ballReset();
 	});
 });
 
@@ -72,24 +100,28 @@ slowInput.forEach((radio) =>
 const refreshInput = document.querySelector("#refresh");
 refreshInput.addEventListener("click", () => 
 {
-	document.getElementById("maxH").textContent = "0.00";
-	document.getElementById("maxL").textContent = "0.00";
-	document.getElementById("maxT").textContent = "0.00";
-	ballReset();
+	resetPhysics();
+});
+
+
+// Изменение значения скорости волны ***************************************
+const zObservedInput = document.querySelector("#zObserved");
+zObservedInput.addEventListener("input", () => 
+{
+	zObserved = parseFloat(zObservedInput.value);
 });
 
 
 // Обновление страницы ***************************************
 function resetPage()
 {
-	document.querySelector('input[name="gravity"][value="10"]').checked = true;
+	periodInput.value = period;
 	velocityInput.value = velocity;
-	angleInput.value = angle;
-	cliffInput.value = cliff;
+	amplitudeInput.value = amplitude;
+	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(3));
+	document.querySelector('input[name="waveType"][value="transverse"]').checked = true;
 	document.querySelector('input[name="slow"][value="1"]').checked = true;
-	document.getElementById("maxH").textContent = "0.00";
-	document.getElementById("maxL").textContent = "0.00";
-	document.getElementById("maxT").textContent = "0.00";
+	zObservedInput.value = zObserved;
 }
 resetPage();
 
@@ -112,33 +144,12 @@ new ResizeObserver(() =>
 }).observe(scene);
 
 
-// Функции для канвы ***************************************
-function getCanvasX(_x)
-{
-	return RAD + _x;
-}
-function getCanvasY(_y)
-{
-	return height - _y - RAD;
-}
-
-
-// Создание мяча ***************************************
-const RAD = 10;
+// Обновление физики ***************************************
+let RAD = 10;
 const METER = 30;
-let ball =
+function resetPhysics()
 {
-	x: 0,
-	y: cliff,
-	vx: velocity * Math.cos(angle * Math.PI / 180),
-	vy: velocity * Math.sin(angle * Math.PI / 180)
-};
-function ballReset()
-{
-	ball.x = 0;
-	ball.y = cliff;
-	ball.vx = velocity * Math.cos(angle * Math.PI / 180);
-	ball.vy = velocity * Math.sin(angle * Math.PI / 180);
+	time = 0;
 }
 
 
@@ -147,70 +158,88 @@ function ballReset()
 const DELTAT = 1 / 90;
 function draw()
 {
-	if(parseFloat(document.getElementById("maxH").textContent) < ball.y)
-	{
-		document.getElementById("maxH").textContent = ball.y.toFixed(2);
-	}
+	// Обновляем время
 	time += DELTAT;
-	ball.x += ball.vx * DELTAT;
-	ball.vy -= g * DELTAT;
-	ball.y += ball.vy * DELTAT;
-
-	if(Math.round(ball.y * METER) < 0)
-	{
-		document.getElementById("maxL").textContent = ball.x.toFixed(2);
-		document.getElementById("maxT").textContent = time.toFixed(2);
-		time = 0;
-		ballReset();
-	}
 
 	// Обновляем поле
 	ctx.clearRect(0, 0, width, height);
 
-	// Начало координат
-	ctx.beginPath();
-	ctx.fillStyle = "rgb(0, 0, 0)";
-	ctx.moveTo(getCanvasX(0), getCanvasY(0));
-	ctx.lineTo(getCanvasX(METER), getCanvasY(0));
-	ctx.moveTo(getCanvasX(0), getCanvasY(0));
-	ctx.lineTo(getCanvasX(0), getCanvasY(METER));
-	ctx.lineWidth = 5;
-	ctx.strokeStyle = "black";
-	ctx.lineCap = "round";
-	ctx.stroke();
-
-	// Оси
-	ctx.font = "32px sans-serif";
-	drawArrow(width - 5 - METER, getCanvasY(0), width - 5, getCanvasY(0), 5, "rgb(0, 0, 0)", ctx);
-	ctx.fillText("x", width - 35, getCanvasY(RAD));
-	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)", ctx);
-	ctx.fillText("y", getCanvasX(RAD), 35);
-	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(0, 0, 0)", ctx);
-
-	// X-проекция
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)", ctx);
-	// Y-проекция
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)", ctx);
-	// Вектор скорости
-	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)", ctx);
-	//Место старта
-	ctx.beginPath();
-	ctx.arc(getCanvasX(0), getCanvasY(cliff * METER), RAD/2, 0, Math.PI * 2);
-	ctx.fillStyle = "rgb(240, 120, 100)";
-	ctx.fill();
-	// Место приземления
-	if(parseFloat(document.getElementById("maxL").textContent))
+	// Рисуем волну
+	let waveValue0 = Math.cos(2*Math.PI*(time/period));
+	if(transverse)
 	{
 		ctx.beginPath();
-		ctx.arc(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)), getCanvasY(0), RAD/2, 0, Math.PI * 2);
+		for(let i=0; i<140; i++)
+		{
+			ctx.moveTo(RAD+i*METER/10, height/2 - METER * amplitude *  waveValue0);
+			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(10*wavelength)));
+			ctx.lineTo(RAD+(i+1)*METER/10, height/2 - METER * amplitude * waveValue0);
+		}
+		ctx.lineWidth = 5;
+		ctx.strokeStyle = "rgb(240,120,100)";
+		ctx.lineCap = "round";
+		ctx.stroke();
+	}
+	else
+	{
+		let opacityAmplitude = 0.1 * amplitude;
+		for(let i=0; i<140; i++)
+		{
+			ctx.beginPath();
+			ctx.rect(RAD+i*METER/10, RAD, METER/10, height-2*RAD);
+			ctx.globalAlpha = opacityAmplitude * (1 + waveValue0);
+			ctx.fillStyle = "rgb(240, 120, 100)";
+			ctx.fill();
+			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(10*wavelength)));
+		}
+	}
+
+	// Оси
+	ctx.globalAlpha = 1;
+	drawArrow(RAD, height/2, width-RAD, height/2, 5, "rgb(0,0,0)", ctx);
+	for(let i=0; i<=14; i++)
+	{
+		if(RAD+i*METER >= width) break;
+		ctx.beginPath();
+		ctx.arc(RAD+i*METER, height/2, RAD/2, 0, Math.PI * 2);
+		ctx.fillStyle = "rgb(0, 0, 0)";
+		ctx.fill();
+	}
+	if(transverse)
+	{
+		drawArrow(RAD, height-RAD, RAD, RAD, 5, "rgb(0,0,0)", ctx);
+		for(let i=-5; i<=5; i++)
+		{
+			ctx.beginPath();
+			ctx.arc(RAD, height/2+i*METER, RAD/2, 0, Math.PI * 2);
+			ctx.fillStyle = "rgb(0, 0, 0)";
+			ctx.fill();
+		}
+	}
+
+	// Наблюдаемая точка
+	if(transverse)
+	{
+		// Сразу считаем абсциссу и ординату
+		const screenXObserved = RAD + zObserved * METER;
+		const screenYObserved = height / 2 - METER * amplitude * Math.cos(2 * Math.PI * (time / period - zObserved / wavelength));
+		// Опорная точка
+		ctx.beginPath();
+		ctx.arc(screenXObserved, height/2, RAD/2, 0, Math.PI * 2);
+		ctx.fillStyle = "rgb(240, 120, 100)";
+		ctx.fill();
+		// Соединяющая линия
+		ctx.moveTo(screenXObserved, height/2);
+		ctx.lineTo(screenXObserved, screenYObserved);
+		ctx.lineWidth = 5;
+		ctx.strokeStyle = "rgb(240,120,100)";
+		ctx.stroke();
+		// Наблюдаемая точка
+		ctx.beginPath();
+		ctx.arc(screenXObserved, screenYObserved, RAD, 0, Math.PI * 2);
 		ctx.fillStyle = "rgb(240, 120, 100)";
 		ctx.fill();
 	}
-	// Мяч
-	ctx.beginPath();
-	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
-	ctx.fillStyle = "rgb(240, 120, 100)";
-	ctx.fill();
 }
 
 
