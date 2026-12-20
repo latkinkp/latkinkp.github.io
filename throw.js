@@ -118,7 +118,7 @@ function resetPage()
 	velocityInput.value = velocity;
 	angleInput.value = angle;
 	cliffInput.value = cliff;
-	document.querySelector('input[name="slow"][value="5"]').checked = true;
+	document.querySelector('input[name="slow"][value="1"]').checked = true;
 	document.getElementById("maxH").textContent = "0.00";
 	document.getElementById("maxL").textContent = "0.00";
 	document.getElementById("maxT").textContent = "0.00";
