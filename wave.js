@@ -170,11 +170,11 @@ function draw()
 	if(transverse)
 	{
 		ctx.beginPath();
-		for(let i=0; i<1400; i++)
+		for(let i=0; i<140; i++)
 		{
-			ctx.moveTo(RAD+i*METER/100, height/2 - METER * amplitude *  waveValue0);
-			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(100*wavelength)));
-			ctx.lineTo(RAD+(i+1)*METER/100, height/2 - METER * amplitude * waveValue0);
+			ctx.moveTo(RAD+i*METER/10, height/2 - METER * amplitude *  waveValue0);
+			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(10*wavelength)));
+			ctx.lineTo(RAD+(i+1)*METER/10, height/2 - METER * amplitude * waveValue0);
 		}
 		ctx.lineWidth = 5;
 		ctx.strokeStyle = "rgb(240,120,100)";
@@ -184,14 +184,14 @@ function draw()
 	else
 	{
 		let opacityAmplitude = 0.1 * amplitude;
-		for(let i=0; i<1400; i++)
+		for(let i=0; i<140; i++)
 		{
 			ctx.beginPath();
-			ctx.rect(RAD+i*METER/100, RAD, METER/100, height-2*RAD);
+			ctx.rect(RAD+i*METER/10, RAD, METER/10, height-2*RAD);
 			ctx.globalAlpha = opacityAmplitude * (1 + waveValue0);
 			ctx.fillStyle = "rgb(240, 120, 100)";
 			ctx.fill();
-			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(100*wavelength)));
+			waveValue0 = Math.cos(2*Math.PI*(time/period - (i+1)/(10*wavelength)));
 		}
 	}
 
