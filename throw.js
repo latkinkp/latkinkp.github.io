@@ -119,6 +119,9 @@ function resetPage()
 	angleInput.value = angle;
 	cliffInput.value = cliff;
 	document.querySelector('input[name="slow"][value="5"]').checked = true;
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 }
 resetPage();
 
@@ -176,14 +179,14 @@ function ballReset()
 const DELTAT = 1 / 90;
 function draw()
 {
-	time += DELTAT;
-	ball.x += ball.vx * DELTAT;
-	ball.vy -= g * DELTAT;
-	ball.y += ball.vy * DELTAT;
 	if(parseFloat(document.getElementById("maxH").textContent) < ball.y)
 	{
 		document.getElementById("maxH").textContent = ball.y.toFixed(2);
 	}
+	time += DELTAT;
+	ball.x += ball.vx * DELTAT;
+	ball.vy -= g * DELTAT;
+	ball.y += ball.vy * DELTAT;
 
 	if(Math.round(ball.y * METER) < 0)
 	{
