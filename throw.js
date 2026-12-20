@@ -231,10 +231,13 @@ function draw()
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
 	// Место приземления
-	ctx.beginPath();
-	ctx.arc(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)), getCanvasY(0), RAD/2, 0, Math.PI * 2);
-	ctx.fillStyle = "rgb(240, 120, 100)";
-	ctx.fill();
+	if(parseFloat(document.getElementById("maxL").textContent))
+	{
+		ctx.beginPath();
+		ctx.arc(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)), getCanvasY(0), RAD/2, 0, Math.PI * 2);
+		ctx.fillStyle = "rgb(240, 120, 100)";
+		ctx.fill();
+	}
 	// Мяч
 	ctx.beginPath();
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
