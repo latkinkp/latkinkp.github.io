@@ -92,6 +92,9 @@ slowInput.forEach((radio) =>
 	{
 		const selectedSlow = document.querySelector('input[name="slow"]:checked');
 		framet = DELTAT * parseFloat(selectedSlow.value);
+		document.getElementById("maxH").textContent = "0.00";
+		document.getElementById("maxL").textContent = "0.00";
+		document.getElementById("maxT").textContent = "0.00";
 		ballReset();
 	});
 });
