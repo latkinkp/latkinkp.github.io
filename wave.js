@@ -1,81 +1,103 @@
+// Импорт библиотеки с рисованием на координатской плоскости***************************************
+import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
+
+
 // Начальные условия ***************************************
-let length = 1;
-let period = 1;
-let velocity = 2;
+let velocity = 5;
+let angle = 30;
+let cliff = 0;
+let g = 10;
+
+
+// Дальность полета и максимальная высота ***************************************
+document.getElementById("maxH").textContent = "0.00";
+document.getElementById("maxL").textContent = "0.00";
+document.getElementById("maxT").textContent = "0.00";
+document.querySelector('#one').checked = true;
 
 
 // Изменение значения поля скорости броска ***************************************
-const lengthInput = document.querySelector("#length");
-lengthInput.addEventListener("input", () => 
+const velocityInput = document.querySelector("#velocity");
+velocityInput.addEventListener("input", () => 
 {
-	tmp = lengthInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = (tmp == "") ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 10) ? "10" : tmp;
-	length = parseFloat(tmp);
-	lengthInput.value = tmp;
+	switch(parseInt(velocityInput.value))
+	{
+		case 6: velocity = 10; break;
+		case 7: velocity = 15; break;
+		case 8: velocity = 20; break;
+		case 9: velocity = 25; break;
+		case 10: velocity = 30; break;
+		case 11: velocity = 40; break;
+		case 12: velocity = 50; break;
+		case 13: velocity = 100; break;
+		default: velocity = parseInt(velocityInput.value);
+	}
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-lengthInput.value = String(length);
 
 
 // Изменение значения поля угла броска ***************************************
-const angleInput = document.querySelector("#period");
+const angleInput = document.querySelector("#angle");
 angleInput.addEventListener("input", () => 
 {
-	tmp = angleInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = tmp == "" ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 90) ? "90" : tmp;
-	angle = parseFloat(tmp);
-	angleInput.value = tmp;
+	angle = parseFloat(angleInput.value);
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
 	ballReset();
 });
-angleInput.value = String(angle);
+angleInput.value = angle;
 
 
-// Изменение значения поля угла броска ***************************************
-const cliffInput = document.querySelector("#velocity");
-cliffInput.addEventListener("input", () => 
-{
-	tmp = cliffInput.value;
-	tmp = tmp.replace(/\D/g, "");
-	tmp = tmp.replace(/^0+/, "");
-	tmp = tmp == "" ? "0" : tmp;
-	tmp = (parseFloat(tmp) > 5) ? "5" : tmp;
-	cliff = parseFloat(tmp);
-	cliffInput.value = tmp;
-	ballReset();
-});
-cliffInput.value = String(cliff);
-
-
-// Изменение значения ускорения свободного падения ***************************************
-const gravityInput = document.querySelectorAll('input[name="gravity"]');
-gravityInput.forEach((radio) => 
+// Изменение значения замедления ***************************************
+const slowInput = document.querySelectorAll('input[name="slow"]');
+slowInput.forEach((radio) => 
 {
 	radio.addEventListener("change", () => 
 	{
-		const selectedGravity = document.querySelector('input[name="gravity"]:checked');
-		g = parseFloat(selectedGravity.value);
+		const selectedSlow = document.querySelector('input[name="slow"]:checked');
+		framet = DELTAT * parseFloat(selectedSlow.value);
 		document.getElementById("maxH").textContent = "0.00";
 		document.getElementById("maxL").textContent = "0.00";
 		document.getElementById("maxT").textContent = "0.00";
 		ballReset();
 	});
 });
-document.querySelector('#earthApprox').checked = true;
 
 
-// Создание объекта canvas ***************************************
-const scene = document.querySelector("#scene");
-const canvas = document.querySelector("#canvas");
-const ctx = canvas.getContext("2d");
+// Нажатие кнопки обновления модели ***************************************
+const refreshInput = document.querySelector("#refresh");
+refreshInput.addEventListener("click", () => 
+{
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
+	ballReset();
+});
+
+
+// Обновление страницы ***************************************
+function resetPage()
+{
+	document.querySelector('input[name="gravity"][value="10"]').checked = true;
+	velocityInput.value = velocity;
+	angleInput.value = angle;
+	cliffInput.value = cliff;
+	document.querySelector('input[name="slow"][value="1"]').checked = true;
+	document.getElementById("maxH").textContent = "0.00";
+	document.getElementById("maxL").textContent = "0.00";
+	document.getElementById("maxT").textContent = "0.00";
+}
+resetPage();
 
 
 // Подготовка рабочего поля ***************************************
+const scene = document.querySelector("#scene");
+const canvas = document.querySelector("#canvas");
+const ctx = canvas.getContext("2d");
 let width = 0; 
 let height = 0;
 new ResizeObserver(() => 
@@ -90,11 +112,6 @@ new ResizeObserver(() =>
 }).observe(scene);
 
 
-// Создание мяча ***************************************
-const RAD = 10;
-const METER = 40;
-
-
 // Функции для канвы ***************************************
 function getCanvasX(_x)
 {
@@ -104,36 +121,11 @@ function getCanvasY(_y)
 {
 	return height - _y - RAD;
 }
-function drawArrow(_x0, _y0, _x, _y, _width, _style)
-{
-	if(_x - _x0 || _y - _y0)
-	{
-		// Рисуем линию
-		ctx.beginPath();
-		ctx.moveTo(_x0, _y0);
-		ctx.lineTo(_x, _y);
-		
-		// Определяем угол направления
-		const dx = _x - _x0;
-		const dy = _y - _y0;
-		const phi = (dy > 0) ? Math.acos(dx / Math.sqrt(dx * dx + dy * dy)) : 2 * Math.PI - Math.acos(dx / Math.sqrt(dx * dx + dy * dy));
-
-		// Рисуем скосы стрелки
-		const dPhi = 18 * Math.PI / 20; // Угол должен быть тупым (пи - изначальный)
-		const dLenght = _width * 2;
-		ctx.moveTo(_x, _y);
-		ctx.lineTo(_x + dLenght * Math.cos(phi + dPhi), _y + dLenght * Math.sin(phi + dPhi));
-		ctx.moveTo(_x, _y);
-		ctx.lineTo(_x + dLenght * Math.cos(phi - dPhi), _y + dLenght * Math.sin(phi - dPhi));
-		ctx.lineWidth = _width;
-		ctx.strokeStyle = _style;
-		ctx.lineCap = "round";
-		ctx.stroke();
-	}
-}
 
 
 // Создание мяча ***************************************
+const RAD = 10;
+const METER = 30;
 let ball =
 {
 	x: 0,
@@ -150,24 +142,19 @@ function ballReset()
 }
 
 
-//Дальность полета и максимальная высота ***************************************
-document.getElementById("maxH").textContent = "0.00";
-document.getElementById("maxL").textContent = "0.00";
-document.getElementById("maxT").textContent = "0.00";
-
 
 // Обновление физики и рисование ***************************************
 const DELTAT = 1 / 90;
 function draw()
 {
-	time += DELTAT;
-	ball.x += ball.vx * DELTAT;
-	ball.vy -= g * DELTAT;
-	ball.y += ball.vy * DELTAT;
 	if(parseFloat(document.getElementById("maxH").textContent) < ball.y)
 	{
 		document.getElementById("maxH").textContent = ball.y.toFixed(2);
 	}
+	time += DELTAT;
+	ball.x += ball.vx * DELTAT;
+	ball.vy -= g * DELTAT;
+	ball.y += ball.vy * DELTAT;
 
 	if(Math.round(ball.y * METER) < 0)
 	{
@@ -198,6 +185,7 @@ function draw()
 	ctx.fillText("x", width - 35, getCanvasY(RAD));
 	drawArrow(getCanvasX(0), 5 + METER, getCanvasX(0), 5, 5, "rgb(0, 0, 0)", ctx);
 	ctx.fillText("y", getCanvasX(RAD), 35);
+	drawMeterSquare(width - METER - RAD, METER + RAD, METER, "rgb(0, 0, 0)", ctx);
 
 	// X-проекция
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY(ball.y * METER), 3, "rgb(0, 0, 0)", ctx);
@@ -205,11 +193,20 @@ function draw()
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX(ball.x * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(0, 0, 0)", ctx);
 	// Вектор скорости
 	drawArrow(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), getCanvasX((ball.x + ball.vx / 4) * METER), getCanvasY((ball.y + ball.vy / 4) * METER), 3, "rgb(240, 120, 100)", ctx);
-	// Мяч
+	//Место старта
 	ctx.beginPath();
-	ctx.rect(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)) - RAD / 2, height, RAD, - RAD);
+	ctx.arc(getCanvasX(0), getCanvasY(cliff * METER), RAD/2, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";
 	ctx.fill();
+	// Место приземления
+	if(parseFloat(document.getElementById("maxL").textContent))
+	{
+		ctx.beginPath();
+		ctx.arc(getCanvasX(parseFloat(document.getElementById("maxL").textContent * METER)), getCanvasY(0), RAD/2, 0, Math.PI * 2);
+		ctx.fillStyle = "rgb(240, 120, 100)";
+		ctx.fill();
+	}
+	// Мяч
 	ctx.beginPath();
 	ctx.arc(getCanvasX(ball.x * METER), getCanvasY(ball.y * METER), RAD, 0, Math.PI * 2);
 	ctx.fillStyle = "rgb(240, 120, 100)";

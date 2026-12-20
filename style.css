@@ -73,7 +73,7 @@ footer a
 
 a
 {
-	color: rgb(0, 0, 0);
+	color: black;
 }
 
 
@@ -113,14 +113,22 @@ hr
 }
 
 
-input[type="text"]
+input[type="text"],
+.output
 {
 	display: flex;
 	margin: 5px auto;
 	padding: 4px;
 	font-family: "Source Sans 3", sans-serif;
 	width: 175px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: black;
 	border-radius: 10px;
+}
+.output
+{
+	border-color: silver;
 }
 
 
@@ -131,6 +139,10 @@ input[type="range"]
 	width: 98%;
 	cursor: pointer;
 	accent-color: rgb(240, 120, 100);
+}
+input[type="range"]:active
+{
+	accent-color: silver;
 }
 
 
@@ -163,7 +175,7 @@ button
 	padding: 8px;
 	border: none;
 	border-radius: 25px;
-	color: rgb(0, 0, 0);
+	color: black;
 	background-color: rgb(240, 120, 100);
 }
 

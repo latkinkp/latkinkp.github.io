@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>Body Throw Simulatiom</title>
+		<title>Wave Simulation</title>
 		<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 		<link rel="shortcut icon" href="./images/favicon.ico">
 		<link rel="stylesheet" href="./style.css">
@@ -14,10 +14,6 @@
 		<input type="radio" id="fontSmall" name="fontTabs">
 		<input type="radio" id="ru" name="languageTabs" checked>
 		<input type="radio" id="en" name="languageTabs">
-		<input type="radio" id="tabCard" name="mainTabs" checked>
-		<input type="radio" id="tabCV" name="mainTabs">
-		<input type="radio" id="tabScience" name="mainTabs">
-		<input type="radio" id="tabMedia" name="mainTabs">
 		
 		<!-- Переключатель языков и кегля-->
 		<div class="tabs" style="text-align: right; color: white; opacity: 0.50; font-weight: 300;">			
@@ -34,16 +30,50 @@
 		<div class="tabs">
 			<div class="text">
 				<div class="sheet">
-					<h1 align="center"><span class="entxt">WAVE SIMULATION</span><span class="rutxt">МОДЕЛЬ ВОЛНЫ (В ПРОЦЕССЕ РАЗРАБОТКИ)</span></h1>
+					<h1 align="center"><span class="entxt">WAVE SIMULATION</span><span class="rutxt">МОДЕЛЬ ВОЛНЫ</span></h1>
 				</div>
 				<div class="sheet">
-					<h1 align="center"><span class="entxt">Wave Parameters</span><span class="rutxt">Параметры волны</span></h1>
-					<p align="center"><span class="entxt">Wavelength [m]:</span><span class="rutxt">Длина волны [м]:</span></p>
-					<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="velocity"></input></p>
-					<p align="center"><span class="entxt">Wave Period [s]:</span><span class="rutxt">Период волны [с]:</span></p>
-               				<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="angle"></input></p>
-					<p align="center"><span class="entxt">Wave Velocity [m/s]:</span><span class="rutxt">Скорость волны [м/с]:</span></p>
-               				<p align="center"><input type="text" inputmode="numeric" pattern="\d*" id="velocity"></input></p>
+					<h1 align="center"><span class="entxt">Initial Conditions</span><span class="rutxt">Начальные условия</span></h1>
+					<div>
+						<label for="period"><span class="entxt">Period [s]:<br><i class="ghostxt">snowball: 10-15&nbspm/s&emsp;football: 20-30&nbspm/s&emsp;arrow: 50-100&nbspm/s</i></span><span class="rutxt">Период [c]:<br><i  class="ghostxt">G&nbspбольшойоктавы: ≈0.01&nbspс&emsp;G&nbspконтроктавы: ≈0.02&nbspс&emsp;D#&nbspсубконтроктавы: ≈0.05&nbspс&emsp;</i></span></label>
+						<input type="range" id="period" min="0" max="8" value="6" step="1"  list="periods"/>
+						<datalist id="periods">
+							<option value="0" label="0.01"></option>
+							<option value="1" label="0.02"></option>
+							<option value="2" label="0.05"></option>
+							<option value="3" label="0.1"></option>
+							<option value="4" label="0.2"></option>
+							<option value="5" label="0.5"></option>
+							<option value="6" label="1"></option>
+							<option value="7" label="2"></option>
+							<option value="8" label="5"></option>
+						</datalist>
+					</div>
+					<div>
+						<label for="velocity"><span class="entxt">Wave Velocity [m/s]:<br><i class="ghostxt">wave on water with depth: 0.1&nbspm&nbsp—&nbsp1&nbspm/s, 0.4&nbspm&nbsp—&nbsp2&nbspm/s, 2.5&nbspm&nbsp—&nbsp5&nbspm/s, 10&nbspm&nbsp—&nbsp10&nbspm/s&emsp;longitudinal wave in air: 343&nbspm/s&emsp;wave in a corkboard: transverse&nbsp—&nbsp366&nbspm/s, longitudinal&nbsp—&nbsp366&nbspm/s&emsp;longitudinal wave in water: 1481&nbspm/s</i></span><span class="rutxt">Скорость волны [м/c]:<br><i  class="ghostxt">волна на воде с глубиной: 0.1&nbspм&nbsp—&nbsp1&nbspм/с, 0.4&nbspм&nbsp—&nbsp2&nbspм/с, 2.5&nbspм&nbsp—&nbsp5&nbspм/с, 10&nbspм&nbsp—&nbsp10&nbspм/с&emsp;продольная волна в воздухе: 343&nbspм/с&emsp;волна в пробковой доске: поперечная&nbsp—&nbsp366&nbspм/с, продольная&nbsp—&nbsp366&nbspм/с&emsp;продольная волна в воде: 1481&nbspм/с</i></span></label>
+						<input type="range" id="velocity" min="0" max="9" value="6" step="1"  list="velocities"/>
+						<datalist id="velocities">
+							<option value="0" label="1"></option> <!-- Волна на реке с глубиной 0.1 м -->
+							<option value="1" label="2"></option> <!-- Волна на реке с глубиной 0.4 м -->
+							<option value="2" label="5"></option> <!-- Волна на реке с глубиной 2.5 м -->
+							<option value="3" label="10"></option> <!-- Волна на реке с глубиной 10 м -->
+							<option value="4" label="20"></option>
+							<option value="5" label="50"></option>
+							<option value="6" label="343"></option> <!-- Скорость продольной волны в воздухе -->
+							<option value="7" label="366"></option> <!-- Скорость поперечной волны в пр. др. -->
+							<option value="8" label="518"></option> <!-- Скорость продольной волны в пр. др. -->
+							<option value="9" label="1481"></option> <!-- Скорость продольной волны в воде -->
+						</datalist>
+					</div>
+					<div>
+						<label for="wavelength"><span class="entxt">Wave Length [m]:</span><span class="rutxt">Длина волны [м]:</span></label>
+						<p id="wavelength"  class="output">0.00</p>
+					</div>
+					<label for="waveType"><span class="entxt">Type of Wave:</span><span class="rutxt">Тип волны:</span></label>
+					<div class="radioInput">
+						<input type="radio" id="transverse" name="waveType" value="transverse" checked><label for="transverse"><span class="entxt">Transverse</span><span class="rutxt">Поперечная</span></label>
+						<input type="radio" id="longitudinal" name="waveType" value="longitudinal"><label for="longitudinal"><span class="entxt">Longitudinal</span><span class="rutxt">Продольная</span></label>
+					</div>
 				</div>
 				<div class="sheet" style="height: 400px;">
 					<div id="scene">
@@ -51,21 +81,13 @@
 					</div>
 				</div>
 				<div class="sheet">
-					<input type="range" id="zAxis" min="0" max="100" value="0" step="10"  list="values" style="width: 100%;"/>
-					<datalist id="values">
-						<option value="0" label="0"></option>
-						<option value="10" label="1"></option>
-						<option value="20" label="2"></option>
-						<option value="30" label="3"></option>
-						<option value="40" label="4"></option>
-						<option value="50" label="5"></option>
-						<option value="60" label="6"></option>
-						<option value="70" label="7"></option>
-						<option value="80" label="8"></option>
-						<option value="90" label="9"></option>
-						<option value="100" label="10"></option>
-					</datalist>
-					<p align="center"><span class="entxt">Z Coordinate</span><span class="rutxt">Координата Z</span></p>
+					<h1 align="center"><span class="entxt">Timing</span><span class="rutxt">Время</span></h1>
+					<div class="radioInput">
+						<input type="radio" id="one" name="slow" value="1" checked><label for="one"><span class="entxt">None</span><span class="rutxt">Нет</span></label>
+						<input type="radio" id="five" name="slow" value="5"><label for="five">1/5х</label>
+						<input type="radio" id="ten" name="slow" value="10"><label for="ten">1/10х</label>
+					</div>
+					<button type="button" id="refresh">&nbsp&nbsp↻&nbsp&nbsp</button>
 				</div>
 			</div>
 		</div>
