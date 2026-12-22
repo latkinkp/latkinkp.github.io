@@ -52,6 +52,11 @@ footer a
 	animation: rotation 600s linear infinite;
 	vertical-align: text-bottom;
 }
+.avatarLabel
+{
+	animation: rotation 20s linear infinite;
+	opacity: 0.55;
+}
 
 
 @keyframes rotation
