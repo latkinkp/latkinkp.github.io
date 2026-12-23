@@ -3,7 +3,7 @@ import {getRubleRate, getDollarRate} from "./libs/rate.js";
 
 
 // Ожидаемая зарплата и функция форматирования ***************************************
-const salaryMin = 450000;
+const salaryMin = 350000;
 const salaryMax = 600000;
 function roundSalary(_salary)
 {
