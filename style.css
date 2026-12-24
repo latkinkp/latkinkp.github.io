@@ -443,12 +443,20 @@ label
 		visibility: hidden;
 	}
 
+	.tabs,
+	.tabs *
 	.tab,
 	.tab *,
 	.sheet,
 	.sheet *
 	{
 		visibility: visible;
+		margin: 0px !important;
+	}
+
+	.avatarContainer
+	{
+		margin: 0 auto !important;
 	}
 
 	.tab
