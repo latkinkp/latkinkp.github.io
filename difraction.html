@@ -48,19 +48,19 @@
 					<div>
 						<label for="lengthA"><span class="entxt">Length of A [mm]:</span><span class="rutxt">Длина А [мм]:</span></label>
 						<p class="output" id="lengthAOutput">0</p>
-						<input type="range" id="lengthA" min="10" max="500" value="100" step="10"  list="lengthesA"/>
+						<input type="range" id="lengthA" min="0" max="200" value="100" step="1"  list="lengthesA"/>
 						<datalist id="lengthesA">
-							<option value="10" label="10"></option>
-							<option value="500" label="500"></option>
+							<option value="0" label="0"></option>
+							<option value="200" label="200"></option>
 						</datalist>
 					</div>
 					<div>
 						<label for="lengthB"><span class="entxt">Length of B [mm]:</span><span class="rutxt">Длина B [мм]:</span></label>
 						<p class="output" id="lengthBOutput">0</p>
-						<input type="range" id="lengthB" min="10" max="500" value="100" step="10"  list="lengthesB"/>
+						<input type="range" id="lengthB" min="0" max="200" value="100" step="1"  list="lengthesB"/>
 						<datalist id="lengthesB">
-							<option value="10" label="10"></option>
-							<option value="500" label="500"></option>
+							<option value="0" label="0"></option>
+							<option value="200" label="200"></option>
 						</datalist>
 					</div>
 				</div>
@@ -77,6 +77,17 @@
 						<input type="radio" id="planeLeft" name="obstacleType" value="planeLeft"><label for="planeLeft">(■◻)</label>
 						<input type="radio" id="planeRight" name="obstacleType" value="planeRight"><label for="planeRight">(◻■)</label>
 					</div>
+					<div>
+						<label for="size"><span class="entxt">Size / Radius of an Obstacle [nm]:</span><span class="rutxt">Размер / радиус преграды [нм]:</span></label>
+						<p class="output" id="sizeOutput">0</p>
+						<input type="range" id="size" min="0" max="50000" value="25000" step="1000" list="sizes"/>
+						<datalist id="sizes">
+							<option value="0" label="0"></option>
+							<option value="25000" label="25000"></option>
+							<option value="50000" label="50000"></option>
+						</datalist>
+					</div>
+					<p align="center">d<sup>2</sup>/(B⋅λ)<span id="discuss"></span></p>
 				</div>
 				<div class="sheet" style="height: 800px;">
 					<div id="scene">

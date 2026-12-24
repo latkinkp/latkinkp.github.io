@@ -8,6 +8,7 @@ let wavelength = 550;
 let lengthA = 100;
 let lengthB = 100;
 let obstacleType = 1;
+let size = 1000;
 let samples = 100;
 let isCalculating = false;
 let color = getColorByWaveLength(wavelength);
@@ -35,10 +36,21 @@ lengthAInput.addEventListener("input", () =>
 
 
 // Изменение значения длины B ***************************************
-const samplesInput = document.querySelector("#samples");
-samplesInput.addEventListener("input", () => 
+const lengthBInput = document.querySelector("#lengthB");
+lengthBInput.addEventListener("input", () => 
 {
-	samples = parseInt(samplesInput.value);
+	lengthB = parseInt(lengthBInput.value);
+	document.getElementById("lengthBOutput").textContent = lengthB;
+	resetPhysics();
+});
+
+
+// Изменение значения размера препятствия ***************************************
+const sizeInput = document.querySelector("#size");
+sizeInput.addEventListener("input", () => 
+{
+	size = parseInt(sizeInput.value);
+	document.getElementById("sizeOutput").textContent = size;
 	resetPhysics();
 });
 
@@ -59,12 +71,11 @@ refreshInput.addEventListener("click", () =>
 });
 
 
-// Изменение значения длины B ***************************************
-const lengthBInput = document.querySelector("#lengthB");
-lengthBInput.addEventListener("input", () => 
+// Изменение значения величины дискретизации ***************************************
+const samplesInput = document.querySelector("#samples");
+samplesInput.addEventListener("input", () => 
 {
-	lengthB = parseInt(lengthBInput.value);
-	document.getElementById("lengthBOutput").textContent = lengthB;
+	samples = parseInt(samplesInput.value);
 	resetPhysics();
 });
 
@@ -76,10 +87,12 @@ function resetPage()
 	color = getColorByWaveLength(wavelength);
 	lengthAInput.value = lengthA;
 	lengthBInput.value = lengthB;
-	samples = parseInt(samplesInput.value);
+	sizeInput.value = size;
+	samplesInput.value = samples;
 	document.getElementById("wavelengthOutput").textContent = wavelength;
 	document.getElementById("lengthAOutput").textContent = lengthA;
 	document.getElementById("lengthBOutput").textContent = lengthB;
+	document.getElementById("sizeOutput").textContent = size;
 }
 resetPage();
 
@@ -105,6 +118,32 @@ new ResizeObserver(() =>
 // Обновление физики ***************************************
 function resetPhysics()
 {
+	// Вердикт про дифракцию
+	console.log("d=" + size + " B=" + lengthB + " lambda=" + wavelength);
+	let difractionQuantity = (size * size * 1e-18) / (lengthB * 1e-3 * wavelength * 1e-9);
+	if(difractionQuantity <= 0.1)
+	{
+		document.getElementById("discuss").textContent = "<<1 — дифракция Френеля (";
+	}
+	else if(difractionQuantity >= 10)
+	{
+		document.getElementById("discuss").textContent = ">>1 — дифракция Фраунгофера (";
+	}
+	else
+	{
+		document.getElementById("discuss").textContent = "~1 — промежуточная дифракция (";
+	}
+	if(lengthB)
+	{
+		document.getElementById("discuss").textContent += difractionQuantity.toFixed(3);
+	}
+	else
+	{
+		document.getElementById("discuss").textContent += "∞";
+	}
+	document.getElementById("discuss").textContent +=  ")";
+	
+	
 	// Обновляем поле
 	ctx.clearRect(0, 0, width, height);
 	// Препятствие
