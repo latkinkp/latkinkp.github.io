@@ -29,7 +29,6 @@ periodInput.addEventListener("input", () =>
 	document.getElementById("wavelength").textContent = String((period*velocity).toFixed(2));
 	wavelength = period*velocity;
 	resetPhysics();
-	console.log(period);
 });
 
 

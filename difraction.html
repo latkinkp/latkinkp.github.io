@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Difraction Simulation</title>
+		<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+		<link rel="shortcut icon" href="./images/favicon.ico">
+		<link rel="stylesheet" href="./style.css">
+		<meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+	</head>
+	
+	<body>
+		<!-- Элементы ввода -->
+		<input type="radio" id="fontLarge" name="fontTabs" checked>
+		<input type="radio" id="fontSmall" name="fontTabs">
+		<input type="radio" id="ru" name="languageTabs" checked>
+		<input type="radio" id="en" name="languageTabs">
+		
+		<!-- Переключатель языков и кегля-->
+		<div class="tabs" style="text-align: right; color: white; opacity: 0.50; font-weight: 300;">			
+			<div class="switcher" style="background: transparent;">
+				<label for="fontLarge" style="font-size: 18px;">Aa</label>
+				<label for="fontSmall" style="font-size: 14px;">Aa</label>
+				<span>&emsp;&emsp;</span>
+				<label for="ru">Ru</label>
+				<label for="en">En</label>
+			</div>
+		</div>
+		
+		<!-- Основное содержимое страницы -->
+		<div class="tabs">
+			<div class="text">
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">DIFRACTION SIMULATION</span><span class="rutxt">МОДЕЛЬ ДИФРАКЦИИ</span></h1>
+				</div>
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Initial Conditions</span><span class="rutxt">Начальные условия</span></h1>
+					<div>
+						<label for="wavelength"><span class="entxt">Wavelength [nm]<br><i class="ghostxt">Ultra-violet: <380&nbsp;nm&emsp;Infra-red: >740&nbsp;nm</i></span><span class="rutxt">Длина волны [нм]:<br><i  class="ghostxt">Ультрафиолетовый: <380&nbsp;нм&emsp;Инфракрасный: >740&nbsp;нм</i></span></label>
+						<p class="output" id="wavelengthOutput">0</p>
+						<input type="range" id="period" min="200" max="2000" value="500" step="10"  list="wavelenghts"/>
+						<datalist id="wavelength">
+							<option value="200" label="200"></option>
+							<option value="380" label="380"></option>
+							<option value="740" label="740"></option>
+							<option value="2000" label="2000"></option>
+						</datalist>
+					</div>
+					<div>
+						<label for="lengthA"><span class="entxt">Length of A [mm]:</span><span class="rutxt">Длина А [мм]:</span></label>
+						<p class="output" id="lengthAOutput">0</p>
+						<input type="range" id="lengthA" min="10" max="500" value="100" step="10"  list="lengthesA"/>
+						<datalist id="lengthesA">
+							<option value="10" label="10"></option>
+							<option value="500" label="500"></option>
+						</datalist>
+					</div>
+					<div>
+						<label for="lengthB"><span class="entxt">Length of B [mm]:</span><span class="rutxt">Длина B [мм]:</span></label>
+						<p class="output" id="lenthBOutput">0</p>
+						<input type="range" id="lengthB" min="10" max="500" value="100" step="10"  list="lengthesB"/>
+						<datalist id="lengthesB">
+							<option value="10" label="10"></option>
+							<option value="500" label="500"></option>
+						</datalist>
+					</div>
+				</div>
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Obstacle type</span><span class="rutxt">Настройки препятствия</span></h1>
+					<label for="obstacleType"><span class="entxt">Type of Obstacle:</span><span class="rutxt">Тип препятствия:</span></label>
+					<div class="radioInput">
+						<input type="radio" id="slitOne" name="obstacleType" value="slitOne" checked><label for="slitOne">(|)</label>
+						<input type="radio" id="slitTwo" name="obstacleType" value="slitTwo"><label for="slitTwo">(||)</label>
+						<input type="radio" id="slitThree" name="obstacleType" value="slitThree"><label for="slitThree">(|||)</label>
+						<input type="radio" id="slitFour" name="obstacleType" value="slitFour"><label for="slitFour">(||||)</label>
+						<input type="radio" id="slitFive" name="obstacleType" value="slitFive"><label for="slitFive">(|||||)</label>
+						<input type="radio" id="slitSix" name="obstacleType" value="slitSix"><label for="slitSix">(||||||)</label>
+						<input type="radio" id="planeLeft" name="obstacleType" value="planeLeft"><label for="planeLeft">(■◻)</label>
+						<input type="radio" id="planeRight" name="obstacleType" value="planeRight"><label for="planeRight">(◻■)</label>
+					</div>
+				</div>
+				<div class="sheet" style="height: 800px;">
+					<div id="scene">
+						<canvas id="canvas"></canvas>
+					</div>
+				</div>
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Start of Calculate</span><span class="rutxt">Начать расчёты</span></h1>
+					<button type="button" id="start">&nbsp;&nbsp;⏵‖&nbsp;&nbsp;</button>
+				</div>
+				<div class="sheet">
+					<h1 align="center"><span class="entxt">Sampling</span><span class="rutxt">Дискретизация</span></h1>
+					<div>
+						<label for="samples"><span class="entxt">Number of points on screen:</span><span class="rutxt">Количество точек на экране:</span></label>
+						<input type="range" id="samples" min="100" max="500" value="100" step="100"  list="samplesNumber"/>
+						<datalist id="samplesNumber">
+							<option value="100" label="100"></option>
+							<option value="200" label="200"></option>
+							<option value="300" label="300"></option>
+							<option value="400" label="400"></option>
+							<option value="500" label="500"></option>
+						</datalist>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Футер -->
+		<footer>
+			<p><a href="https://latkinkp.github.io">2025-<span id="year"></span> <img src="./images/logo.png" width="40" height="40" class="signature"></img> K.&nbsp;P.&nbsp;Latkin</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/tenge">rub-kzt converter</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/throw">body throw simulation</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/difraction">difraction simulation</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/wave">wave simulation</a></p>
+			<p><a target="_blank" href="https://latkinkp.github.io/licenses">licenses</a></p>
+		</footer>
+
+		<!-- Кнопка ВВЕРХ -->
+		<a href="#top" class="homeButton"><img src="./images/buttonHome.png" width="45px" height=45px"></img></a>
+		
+		<!-- Скрипт -->
+		<script type="module" src="./difraction.js"></script>
+		<script type="module" src="./year.js"></script>
+	</body>
+</html>
