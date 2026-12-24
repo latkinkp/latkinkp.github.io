@@ -1,5 +1,5 @@
-// Импорт библиотеки с рисованием на координатской плоскости***************************************
 import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
+import {RAD, METER} from "./libs/sizes.js";
 
 
 // Начальные условия ***************************************
@@ -145,8 +145,6 @@ new ResizeObserver(() =>
 
 
 // Обновление физики ***************************************
-let RAD = 10;
-const METER = 30;
 function resetPhysics()
 {
 	time = 0;

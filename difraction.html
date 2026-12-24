@@ -37,12 +37,12 @@
 					<div>
 						<label for="wavelength"><span class="entxt">Wavelength [nm]<br><i class="ghostxt">Ultra-violet: <380&nbsp;nm&emsp;Infra-red: >740&nbsp;nm</i></span><span class="rutxt">Длина волны [нм]:<br><i  class="ghostxt">Ультрафиолетовый: <380&nbsp;нм&emsp;Инфракрасный: >740&nbsp;нм</i></span></label>
 						<p class="output" id="wavelengthOutput">0</p>
-						<input type="range" id="period" min="200" max="2000" value="500" step="10"  list="wavelenghts"/>
-						<datalist id="wavelength">
-							<option value="200" label="200"></option>
+						<input type="range" id="wavelength" min="100" max="1000" value="550" step="10"  list="wavelengthes"/>
+						<datalist id="wavelengthes">
+							<option value="100" label="100"></option>
 							<option value="380" label="380"></option>
 							<option value="740" label="740"></option>
-							<option value="2000" label="2000"></option>
+							<option value="1000" label="1000"></option>
 						</datalist>
 					</div>
 					<div>
@@ -56,7 +56,7 @@
 					</div>
 					<div>
 						<label for="lengthB"><span class="entxt">Length of B [mm]:</span><span class="rutxt">Длина B [мм]:</span></label>
-						<p class="output" id="lenthBOutput">0</p>
+						<p class="output" id="lengthBOutput">0</p>
 						<input type="range" id="lengthB" min="10" max="500" value="100" step="10"  list="lengthesB"/>
 						<datalist id="lengthesB">
 							<option value="10" label="10"></option>
@@ -66,7 +66,7 @@
 				</div>
 				<div class="sheet">
 					<h1 align="center"><span class="entxt">Obstacle type</span><span class="rutxt">Настройки препятствия</span></h1>
-					<label for="obstacleType"><span class="entxt">Type of Obstacle:</span><span class="rutxt">Тип препятствия:</span></label>
+					<label for="obstacleType"><span class="entxt">Type of an Obstacle:</span><span class="rutxt">Тип препятствия:</span></label>
 					<div class="radioInput">
 						<input type="radio" id="slitOne" name="obstacleType" value="slitOne" checked><label for="slitOne">(|)</label>
 						<input type="radio" id="slitTwo" name="obstacleType" value="slitTwo"><label for="slitTwo">(||)</label>

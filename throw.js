@@ -1,5 +1,5 @@
-// Импорт библиотеки с рисованием на координатской плоскости***************************************
 import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
+import {RAD, METER} from "./libs/sizes.js";
 
 
 // Начальные условия ***************************************
@@ -149,8 +149,6 @@ function getCanvasY(_y)
 
 
 // Создание мяча ***************************************
-const RAD = 10;
-const METER = 30;
 let ball =
 {
 	x: 0,

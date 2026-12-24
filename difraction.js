@@ -1,14 +1,16 @@
-// Импорт библиотеки с выбором цвета***************************************
 import {getColorByWaveLength} from "./libs/color.js";
+import {drawArrow, drawDoubleArrow, drawMeterSquare} from "./libs/draw.js";
+import {RAD, CENTIMETER, GAP} from "./libs/sizes.js";
 
 
 // Начальные условия ***************************************
-let wavelength = 500;
+let wavelength = 550;
 let lengthA = 100;
 let lengthB = 100;
 let obstacleType = 1;
 let samples = 100;
 let isCalculating = false;
+let color = getColorByWaveLength(wavelength);
 
 
 // Изменение значения длины волны ***************************************
@@ -16,6 +18,7 @@ const wavelengthInput = document.querySelector("#wavelength");
 wavelengthInput.addEventListener("input", () => 
 {
 	wavelength = parseInt(wavelengthInput.value);
+	color = getColorByWaveLength(wavelength);
 	document.getElementById("wavelengthOutput").textContent = wavelength;
 	resetPhysics();
 });
@@ -25,9 +28,34 @@ wavelengthInput.addEventListener("input", () =>
 const lengthAInput = document.querySelector("#lengthA");
 lengthAInput.addEventListener("input", () => 
 {
-	lengthA = parseInt(lengthA.value);
+	lengthA = parseInt(lengthAInput.value);
 	document.getElementById("lengthAOutput").textContent = lengthA;
 	resetPhysics();
+});
+
+
+// Изменение значения длины B ***************************************
+const samplesInput = document.querySelector("#samples");
+samplesInput.addEventListener("input", () => 
+{
+	samples = parseInt(samplesInput.value);
+	resetPhysics();
+});
+
+
+// Нажатие кнопки старта и остановки модели ***************************************
+const refreshInput = document.querySelector("#start");
+refreshInput.addEventListener("click", () => 
+{
+	if(isCalculating)
+	{
+		isCalculating = false;
+	}
+	else
+	{
+		isCalculating = true;
+		draw();
+	}
 });
 
 
@@ -41,20 +69,14 @@ lengthBInput.addEventListener("input", () =>
 });
 
 
-// Нажатие кнопки обновления модели ***************************************
-const refreshInput = document.querySelector("#start");
-refreshInput.addEventListener("click", () => 
-{
-	resetPhysics();
-});
-
-
 // Обновление страницы ***************************************
 function resetPage()
 {
 	wavelengthInput.value = wavelength;
+	color = getColorByWaveLength(wavelength);
 	lengthAInput.value = lengthA;
 	lengthBInput.value = lengthB;
+	samples = parseInt(samplesInput.value);
 	document.getElementById("wavelengthOutput").textContent = wavelength;
 	document.getElementById("lengthAOutput").textContent = lengthA;
 	document.getElementById("lengthBOutput").textContent = lengthB;
@@ -81,43 +103,63 @@ new ResizeObserver(() =>
 
 
 // Обновление физики ***************************************
-let RAD = 10;
-const METER = 30;
 function resetPhysics()
 {
-	time = 0;
-}
+	// Обновляем поле
+	ctx.clearRect(0, 0, width, height);
+	// Препятствие
+	for(let i = 1; i <= 5; i++)
+	{
+		ctx.beginPath();
+		ctx.rect(0.2 * width, (i + 1) * 0.5 * RAD + GAP, 0.6 * width, 0.5 * RAD);
+		if(i % 2)
+		{
+			ctx.fillStyle = "rgb(0, 0, 0)";
+		}
+		else
+		{
+			ctx.fillStyle = "rgb(100, 100, 100)";
+		}
+		ctx.fill();
+	}
+	//Экран
+	ctx.beginPath();
+	ctx.rect(0.2 * width, 3.5 * RAD + 2 * GAP, 0.6 * width, 3.5 * RAD);
+	ctx.fillStyle = "rgb(0, 0, 0)";
+	ctx.fill();
+	ctx.beginPath();
+	ctx.rect(0.2 * width + 0.25 * RAD, 3.75 * RAD + 2 * GAP, 0.6 * width - 0.5 * RAD, 3 * RAD);
+	ctx.fillStyle = "rgb(255, 255, 255)";
+	ctx.fill();
+	// Первый ворох стрелок
+	for(let i =- 4; i <= 4; i++)
+	{
+		drawArrow(0.5 * width, RAD, 0.5 * width + i * RAD, RAD + GAP, 3, color, ctx);
+	}
+	drawDoubleArrow(0.5 * width + 12 * RAD, RAD, 0.5 * width + 12 * RAD, RAD + GAP, 5, "rgb(0, 0, 0)", ctx);
+	// Второй ворох стрелок
+	for(let i =- 4; i <= 4; i++)
+	{
+		drawArrow(0.5 * width + i * RAD, 3.5 * RAD + GAP, 0.5 * width + i * 2.5 * RAD, 3.5 * RAD + 2 * GAP, 3, color, ctx);
+	}
+	drawDoubleArrow(0.5 * width + 12 * RAD, 3.5 * RAD + GAP, 0.5 * width + 12 * RAD, 3.5 * RAD + 2 * GAP, 5, "rgb(0, 0, 0)", ctx);
+	// ПОДПИСИ К РАЗМЕРАМ!!!!!!!!!!!!!!!!!!!!!!
 
+}
 
 
 // Обновление физики и рисование ***************************************
-const DELTAT = 1 / 60;
 function draw()
 {
-	// Обновляем время
-	time += DELTAT;
-
 	// Обновляем поле
-	ctx.clearRect(0, 0, width, height);
-	ctx.beginPath();
-	ctx.rect(0, 0, width, height);
-	ctx.fillStyle = getColorByWaveLength(wavelength);
-	ctx.fill();
+	resetPhysics();
 }
 
 
-// Реализация смены кадров и замедления
-let time = 0;
-let lastFrame = 0;
-let framet = DELTAT;
+// Реализация смены кадров
 function frame(timestamp)
 {
 	requestAnimationFrame(frame);
-	if (timestamp - lastFrame < framet * 1000)
-	{
-		return;
-	}
-	lastFrame = timestamp;
 	draw();
 }
 requestAnimationFrame(frame);
